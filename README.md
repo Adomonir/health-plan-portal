@@ -21,9 +21,9 @@ Open the localhost URL printed by Vite. Run `npm test` for directory-search test
 
 ## Directory features
 
-- Search by provider name, specialty, practice, or language; narrow by city or ZIP code. Search fields apply on submission; filters apply immediately.
-- Combine specialty, language, network, new-patient, and virtual-visit filters. Results default to in-network providers.
-- Sort by directory order (Recommended), highest synthetic rating, or provider first name.
+- Search by provider name, specialty, practice, or language; narrow by city or ZIP code using optional native suggestions from the fictional directory. Text fields apply on submission; filters apply immediately.
+- Combine specialty, language, network, new-patient, and virtual-visit filters. Results default to in-network providers. Remove submitted search terms or active filters with their chips; other pending text is preserved.
+- Sort by directory order, highest synthetic rating, or provider first name.
 - Open accessible provider-profile dialogs, or save providers using the heart button. Saved selections persist in this browser's local storage; the saved view initially includes all networks.
 - Navigation items outside Find care and Saved providers display an explanatory demo notice rather than pretend to implement member services.
 
