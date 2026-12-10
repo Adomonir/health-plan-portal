@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Find care | Evergreen Health offline demo</title>
+  <style>
+    /* SHARED_STYLES */
+    [hidden]{display:none!important}
+    .nav-symbol{font-size:20px;line-height:1;width:22px;text-align:center}
+    .input-wrap input{padding-left:14px}
+    .offline-notice{margin-bottom:22px;font-size:12px;line-height:1.8}
+    .offline-notice strong{color:#335d4d}
+    .offline-nav.nav-item{display:flex}
+    .offline-nav.active{box-shadow:inset 3px 0 #126b62}
+    .rating{color:#6b7049}.rating>span{color:#687565}
+    .location-line,.availability{color:#687565}
+    .avatar-mark{display:none}
+    @media(max-width:700px){.offline-nav .nav-symbol{display:block}.offline-nav{font-size:11px}}
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#main"><span class="brand-symbol" aria-hidden="true">+</span><span>evergreen<span class="brand-sub">HEALTH PLAN</span></span></a>
+    <p class="workspace-label">YOUR MEMBER PORTAL</p>
+    <nav aria-label="Main navigation">
+      <button class="nav-item offline-nav active" data-view="directory" aria-label="Find care" aria-current="page"><span class="nav-symbol" aria-hidden="true">&#9906;</span><span>Find care</span></button>
+      <button class="nav-item offline-nav" data-view="saved" aria-label="Saved providers"><span class="nav-symbol" aria-hidden="true">&#9825;</span><span>Saved providers</span></button>
+    </nav>
+    <div class="sidebar-bottom"><div class="support-card"><h3>A little help goes a long way.</h3><p>Search by name, specialty, city, or ZIP. Save a provider to come back later.</p></div><p class="secure-label">Offline demo · Synthetic data</p></div>
+  </aside>
+  <div class="main-shell">
+    <header class="topbar"><div class="breadcrumb">Member portal / <span id="breadcrumb">Find care</span></div><span class="demo-pill">OFFLINE DEMO</span></header>
+    <main id="main">
+      <div class="page-title-row"><div><p class="eyebrow">YOUR HEALTH. YOUR PEOPLE.</p><h1 id="page-title">Good care starts with the right provider.</h1><p class="page-subtitle">Find someone who fits your needs, your life, and your health plan.</p></div></div>
+      <p class="offline-notice"><strong>Fictional demo directory.</strong> Network status, ratings, reviews, and availability are simulated. No benefits confirmation, appointment booking, or medical advice. No external requests.</p>
+      <div id="storage-error" class="error-banner" role="alert" hidden></div>
+      <section class="search-panel" aria-label="Search provider directory">
+        <div class="search-panel-heading"><h2>Find your next care connection</h2><span class="directory-label">PROVIDER DIRECTORY</span></div>
+        <form id="search-form" class="search-form">
+          <div class="search-field"><label for="query">Provider, specialty, or practice</label><div class="input-wrap"><input id="query" placeholder="e.g. primary care, Alex Morgan"></div></div>
+          <div class="search-field location-field"><label for="location">City or ZIP code</label><div class="input-wrap"><input id="location" placeholder="e.g. Seattle or 98101"></div></div>
+          <button type="submit" class="primary-button search-submit">Search providers</button>
+        </form>
+        <div class="popular-searches"><span>Popular searches</span><button data-specialty="Primary care">Primary care</button><button data-specialty="Mental health">Mental health</button><button data-specialty="Pediatrics">Pediatrics</button></div>
+      </section>
+      <div class="directory-layout">
+        <aside class="filters" aria-label="Filter providers">
+          <div class="filter-heading"><h2>Filters</h2><button class="text-button" id="reset">Reset</button></div>
+          <fieldset><legend>Coverage</legend><label class="checkbox-label"><input id="inNetwork" type="checkbox" checked><span>In-network providers only<small>Simulated network status</small></span></label></fieldset>
+          <fieldset><legend>Specialty</legend><div class="select-wrap"><select id="specialty" aria-label="Specialty"><option value="">All specialties</option></select></div></fieldset>
+          <fieldset><legend>Availability &amp; visit type</legend><label class="checkbox-label"><input id="accepting" type="checkbox"><span>Accepting new patients</span></label><label class="checkbox-label"><input id="virtual" type="checkbox"><span>Offers virtual visits</span></label></fieldset>
+          <fieldset><legend>Language</legend><div class="select-wrap"><select id="language" aria-label="Language"><option value="">Any language</option></select></div></fieldset>
+          <div class="filter-tip"><p>A good fit matters.<br><span>View profiles for languages and care options.</span></p></div>
+        </aside>
+        <section class="results-section" aria-label="Provider results">
+          <div class="results-toolbar"><div><h2 id="results-title">Providers for you</h2><p id="result-count" role="status"></p></div><label class="sort-label">Sort by<select id="sort"><option value="recommended">Recommended</option><option value="rating">Highest rated</option><option value="name">Name A-Z</option></select></label></div>
+          <div class="active-filters" id="applied-search" aria-label="Applied search"></div>
+          <div class="provider-list" id="results"></div>
+          <div id="empty" class="empty-state" hidden><h3>No matching providers</h3><p id="empty-message">Try a different search or broaden your filters.</p><button id="empty-action" class="primary-button">Reset search</button></div>
+          <div class="results-footnote"><p>All provider information is fictional. Saved selections are demo preferences stored only in this browser; file-based storage behavior depends on your browser.</p></div>
+        </section>
+      </div>
+      <section class="care-banner"><div><h2>A healthier you starts with a conversation.</h2><p>Your primary care provider is your partner in everyday well-being.</p></div><button id="primary-care">Find primary care</button></section>
+      <footer><span>Evergreen Health. Fictional demonstration brand.</span><span>No real member or medical data.</span></footer>
+    </main>
+  </div>
+</div>
+<dialog id="profile" class="provider-dialog" aria-labelledby="profile-title">
+  <div class="dialog-content">
+    <button id="close-profile" class="icon-button dialog-close" aria-label="Close provider details" autofocus>&#10005;</button>
+    <div id="profile-avatar" class="avatar avatar-large"></div>
+    <p class="eyebrow">FICTIONAL PROVIDER PROFILE</p>
+    <h2 id="profile-title"></h2><p id="profile-specialty" class="specialty"></p>
+    <h3>A little about this provider</h3><p id="profile-about"></p>
+    <div class="detail-grid"><div><h3>Office location</h3><p id="profile-address"></p></div><div><h3>Languages</h3><p id="profile-languages"></p><h3>Simulated care options</h3><p id="profile-options"></p></div></div>
+    <div class="demo-notice"><p>Fictional provider, address, network status, ratings, and availability. Scheduling and calls are not available in this demo.</p></div>
+    <button id="profile-save" class="primary-button"></button><p id="profile-storage-error" role="alert" hidden></p>
+  </div>
+</dialog>
+<span class="sr-only" id="announcement" role="status"></span>
+<noscript>This interactive offline directory requires JavaScript enabled in your browser.</noscript>
+<script>
+'use strict';
+/* SHARED_DIRECTORY */
+
+const byId = (id) => document.getElementById(id);
+const storageKey = 'evergreen-demo-saved-providers';
+let filters = { ...defaultFilters };
+let view = 'directory';
+let saved = [];
+let selected = null;
+let profileOpener = null;
+let storageError = '';
+
+function showStorageError(message) {
+  storageError = message;
+  for (const id of ['storage-error', 'profile-storage-error']) {
+    byId(id).textContent = message;
+    byId(id).hidden = !message;
+  }
+}
+
+try {
+  const stored = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
+  if (!Array.isArray(stored) || !stored.every((id) => typeof id === 'string')) {
+    throw new Error('Invalid saved-provider format');
+  }
+  saved = stored.filter((id) => providers.some((provider) => provider.id === id));
+} catch {
+  showStorageError('Saved providers could not be loaded. Storage may be unavailable or invalid. New selections remain in this session if storage is blocked.');
+}
+
+for (const [id, values] of [
+  ['specialty', providers.map((provider) => provider.specialty)],
+  ['language', providers.flatMap((provider) => provider.languages)],
+]) {
+  for (const value of [...new Set(values)].sort()) byId(id).add(new Option(value, value));
+}
+
+function reset() {
+  filters = { ...defaultFilters, inNetwork: view === 'directory' };
+  byId('search-form').reset();
+  for (const key of ['specialty', 'language']) byId(key).value = '';
+  for (const key of ['inNetwork', 'accepting', 'virtual']) byId(key).checked = filters[key];
+  render();
+}
+
+function changeView(next) {
+  view = next;
+  for (const button of document.querySelectorAll('[data-view]')) {
+    const active = button.dataset.view === view;
+    button.classList.toggle('active', active);
+    if (active) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
+  }
+  byId('page-title').textContent = view === 'saved' ? 'Your care, a little closer.' : 'Good care starts with the right provider.';
+  byId('breadcrumb').textContent = view === 'saved' ? 'Saved providers' : 'Find care';
+  byId('results-title').textContent = view === 'saved' ? 'Saved providers' : 'Providers for you';
+  reset();
+}
+
+function saveButtonLabel(provider) {
+  return `${saved.includes(provider.id) ? 'Unsave' : 'Save'} Dr. ${provider.name}`;
+}
+
+function toggleSaved(provider) {
+  const wasSaved = saved.includes(provider.id);
+  saved = wasSaved ? saved.filter((id) => id !== provider.id) : [...saved, provider.id];
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(saved));
+    showStorageError('');
+  } catch {
+    showStorageError('Selections are saved only for this session. Browser storage is unavailable.');
+  }
+  byId('announcement').textContent = `Dr. ${provider.name} ${wasSaved ? 'removed from' : 'added to'} saved providers.`;
+  render();
+  if (selected) byId('profile-save').textContent = saveButtonLabel(selected);
+}
+
+function openProfile(provider, opener) {
+  selected = provider;
+  profileOpener = opener;
+  byId('profile-avatar').className = `avatar avatar-large ${provider.color}`;
+  byId('profile-avatar').textContent = provider.initials;
+  byId('profile-title').textContent = `Dr. ${provider.name}, ${provider.credentials}`;
+  byId('profile-specialty').textContent = `${provider.specialty} | ${provider.practice}`;
+  byId('profile-about').textContent = provider.about;
+  byId('profile-address').textContent = `${provider.address}, ${provider.city}, WA ${provider.zip}`;
+  byId('profile-languages').textContent = provider.languages.join(', ');
+  byId('profile-options').textContent = `${provider.network} (simulated). ${provider.accepting ? 'Accepting' : 'Not accepting'} new patients. ${provider.virtual ? 'Virtual and in-person' : 'In-person'} visits. Demo rating: ${provider.rating.toFixed(1)} (${provider.reviews} fictional reviews).`;
+  byId('profile-save').textContent = saveButtonLabel(provider);
+  showStorageError(storageError);
+  byId('profile').showModal();
+}
+
+function make(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function render() {
+  const focused = document.activeElement;
+  const focusKey = focused?.dataset.focusKey;
+  let matches = searchProviders(providers, filters).filter((provider) => view !== 'saved' || saved.includes(provider.id));
+  if (byId('sort').value === 'name') matches.sort((a, b) => a.name.localeCompare(b.name));
+  if (byId('sort').value === 'rating') matches.sort((a, b) => b.rating - a.rating || b.reviews - a.reviews);
+  byId('result-count').textContent = `${matches.length} ${matches.length === 1 ? 'provider matches' : 'providers match'} your preferences`;
+  byId('applied-search').textContent = [filters.query && `Search: ${filters.query}`, filters.location && `Location: ${filters.location}`].filter(Boolean).join(' | ');
+  byId('results').replaceChildren();
+  for (const provider of matches) {
+    const card = make('article', 'provider-card');
+    const avatar = make('div', `avatar ${provider.color}`, provider.initials);
+    avatar.setAttribute('aria-hidden', 'true');
+    const info = make('div', 'provider-info');
+    const heading = make('div', 'provider-heading');
+    const title = make('h3');
+    const name = make('button', 'name-button', `Dr. ${provider.name}, ${provider.credentials}`);
+    name.dataset.focusKey = `profile-${provider.id}`;
+    name.addEventListener('click', () => openProfile(provider, name));
+    title.append(name);
+    const save = make('button', `save-button ${saved.includes(provider.id) ? 'is-saved' : ''}`, saved.includes(provider.id) ? '\u2665' : '\u2661');
+    save.dataset.focusKey = `save-${provider.id}`;
+    save.setAttribute('aria-label', saveButtonLabel(provider));
+    save.setAttribute('aria-pressed', String(saved.includes(provider.id)));
+    save.addEventListener('click', () => toggleSaved(provider));
+    heading.append(title, save);
+    const meta = make('div', 'provider-meta');
+    meta.append(make('span', `badge ${provider.network === 'In network' ? '' : 'neutral'}`, `${provider.network} (demo)`), make('span', 'rating', `${provider.rating.toFixed(1)} / 5 · ${provider.reviews} demo reviews`));
+    const bottom = make('div', 'card-bottom');
+    const details = make('button', 'details-button', 'View profile');
+    details.dataset.focusKey = `details-${provider.id}`;
+    details.addEventListener('click', () => openProfile(provider, details));
+    bottom.append(make('span', 'availability', `${provider.accepting ? 'Accepting' : 'Not accepting'} new patients${provider.virtual ? ' · Virtual visits' : ''} (simulated)`), details);
+    info.append(heading, make('p', 'specialty', provider.specialty), make('p', 'practice', provider.practice), make('p', 'location-line', `${provider.city}, WA ${provider.zip}`), meta, bottom);
+    card.append(avatar, info);
+    byId('results').append(card);
+  }
+  const noSaved = view === 'saved' && saved.length === 0;
+  byId('empty').hidden = matches.length > 0;
+  byId('empty-message').textContent = noSaved ? 'Save a provider from Find care to see them here.' : 'Try a different search or broaden your filters.';
+  byId('empty-action').textContent = noSaved ? 'Explore providers' : 'Reset search';
+  if (focusKey) {
+    const replacement = [...document.querySelectorAll('[data-focus-key]')].find((node) => node.dataset.focusKey === focusKey);
+    (replacement ?? byId('query')).focus();
+  }
+}
+
+byId('search-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  filters = { ...filters, query: byId('query').value, location: byId('location').value };
+  render();
+});
+for (const key of ['specialty', 'language', 'inNetwork', 'accepting', 'virtual']) {
+  byId(key).addEventListener('change', (event) => {
+    filters[key] = event.target.type === 'checkbox' ? event.target.checked : event.target.value;
+    render();
+  });
+}
+for (const button of document.querySelectorAll('[data-view]')) button.addEventListener('click', () => changeView(button.dataset.view));
+for (const button of document.querySelectorAll('[data-specialty]')) button.addEventListener('click', () => {
+  reset();
+  filters.specialty = button.dataset.specialty;
+  byId('specialty').value = filters.specialty;
+  render();
+});
+byId('sort').addEventListener('change', render);
+byId('reset').addEventListener('click', reset);
+byId('empty-action').addEventListener('click', () => view === 'saved' && saved.length === 0 ? changeView('directory') : reset());
+byId('primary-care').addEventListener('click', () => {
+  changeView('directory');
+  filters.specialty = 'Primary care';
+  filters.accepting = true;
+  byId('specialty').value = filters.specialty;
+  byId('accepting').checked = true;
+  render();
+  byId('specialty').focus();
+});
+byId('close-profile').addEventListener('click', () => byId('profile').close());
+byId('profile').addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    byId('profile').close();
+  }
+});
+byId('profile').addEventListener('click', (event) => { if (event.target === byId('profile')) byId('profile').close(); });
+byId('profile').addEventListener('close', () => {
+  const key = profileOpener?.dataset.focusKey;
+  selected = null;
+  const opener = [...document.querySelectorAll('[data-focus-key]')].find((node) => node.dataset.focusKey === key);
+  (opener ?? byId('query')).focus();
+});
+byId('profile-save').addEventListener('click', () => { if (selected) toggleSaved(selected); });
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Find care | Evergreen Health offline demo</title>
+  <style>
+    :root{font-family:'DM Sans',sans-serif;color:#273d3b;background:#f7f9f8;font-synthesis:none;font-weight:400;font-size:14px;--teal:#126b62;--muted:#75817f;--border:#e6ece9}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button{color:inherit}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #6fae99;outline-offset:3px}button{transition:background .16s,box-shadow .16s,transform .16s}button:disabled{cursor:default}svg{flex-shrink:0}h1,h2,h3,p{margin:0}button{border:0}h1,h2,h3,.brand{font-family:'Manrope',sans-serif}.app-shell{display:flex;min-height:100vh}.sidebar{width:242px;flex-shrink:0;background:#fff;border-right:1px solid var(--border);padding:35px 20px 20px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:5}.brand{display:flex;gap:9px;align-items:center;text-decoration:none;padding:0 12px;color:#20584f;font-size:25px;font-weight:800;letter-spacing:-1px;line-height:1.2}.brand-symbol{width:36px;height:40px;display:grid;place-items:center}.brand-sub{display:block;font:600 9px 'DM Sans',sans-serif;letter-spacing:3.3px;margin-top:5px;color:#7a8a82}.workspace-label{font-size:9px;font-weight:700;letter-spacing:1.8px;color:#9aa59f;margin:53px 15px 19px}nav{display:flex;flex-direction:column;gap:8px}.nav-item{display:flex;gap:13px;align-items:center;text-align:left;padding:14px 15px;background:transparent;border-radius:8px;color:#74817b;font-size:12px;font-weight:500;min-height:47px}.nav-item:hover{background:#f4f7f5}.nav-item.active{color:var(--teal);background:#eaf4ef;font-weight:700}.active-dot{margin-left:auto;width:6px;height:6px;border-radius:50%;background:#36846b}.nav-count{margin-left:auto;border-radius:5px;background:#e4efe8;padding:1px 5px;font-size:10px}.sidebar-bottom{margin-top:auto;padding-top:50px}.support-card{background:#f5f7f2;border:1px solid #edf0e7;border-radius:10px;padding:20px 15px}.support-icon{color:#668867;display:block;margin-bottom:12px}.support-card h3{font-size:12px;line-height:1.7;max-width:145px}.support-card p{font-size:11px;line-height:1.8;color:#899087;margin-top:7px}.support-card button{display:flex;align-items:center;gap:27px;background:transparent;color:#4a7159;padding:15px 0 0;font-size:11px;font-weight:700}.secure-label{font-size:9px;display:flex;justify-content:center;align-items:center;gap:6px;color:#919c95;margin-top:23px}.main-shell{margin-left:242px;min-width:0;flex:1}.topbar{height:88px;border-bottom:1px solid var(--border);background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 45px}.breadcrumb{display:flex;align-items:center;gap:13px;font-size:11px;color:#97a09b}.breadcrumb span{color:#465a51}.topbar-right{display:flex;gap:12px;align-items:center}.demo-pill{font-size:8px;letter-spacing:1px;color:#67806c;border:1px solid #dfe9df;padding:5px 8px;border-radius:4px}.header-divider{height:29px;width:1px;background:var(--border);margin:0 9px}.member-avatar{display:grid;place-items:center;border:3px solid #fff;outline:1px solid #e6ebe3;border-radius:50%;background:#e8ede1;width:36px;height:36px;font-size:10px;font-weight:700;color:#687b5d}.member-label{font-size:11px;font-weight:600}.member-label span{display:block;font-size:9px;font-weight:400;color:#929b95;margin-top:5px}main{max-width:1510px;margin:auto;padding:39px 45px 0}.page-title-row{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:30px}.eyebrow{font-size:9px;letter-spacing:1.9px;color:#789181;font-weight:700;margin-bottom:12px}h1{font-size:clamp(23px,2.1vw,32px);font-weight:750;letter-spacing:-1.1px;line-height:1.4;color:#233f34}.page-subtitle{font-size:12px;color:#8a948d;margin-top:9px;line-height:1.7}.plan-chip{display:flex;align-items:center;border:1px solid #e3e9de;background:#f3f6ed;padding:13px 15px;border-radius:8px;gap:10px;flex-shrink:0;font-size:9px;color:#83917b}.plan-icon{color:#79916d}.plan-chip strong{display:block;font-weight:600;font-size:10px;color:#51684a;margin-top:4px}.plan-status{border-left:1px solid #dce5d2;padding-left:12px;margin-left:4px;color:#6b865d;font-size:9px}.search-panel{background:white;border:1px solid var(--border);border-radius:11px;box-shadow:0 3px 6px #344c3510;margin-bottom:31px;overflow:hidden}.search-panel-heading{display:flex;align-items:center;gap:10px;padding:21px 24px 0}.small-icon{color:var(--teal);display:flex}.search-panel-heading h2{font-size:13px;font-weight:700}.directory-label{margin-left:auto;font-size:8px;letter-spacing:1.5px;color:#a7afa8}.search-form{display:flex;align-items:end;gap:15px;padding:23px 24px 22px}.search-field{flex:1.3;min-width:0}.search-field.location-field{flex:1}.search-field label{display:block;color:#697c71;font-size:10px;font-weight:600;margin-bottom:9px}.input-wrap{position:relative;display:flex;align-items:center}.input-wrap svg{position:absolute;left:13px;color:#9aa9a0}.input-wrap input{width:100%;height:45px;padding:0 13px 0 43px;border:1px solid #e1e7e2;border-radius:6px;color:#304e42;background:#fcfdfc;font-size:11px}.input-wrap input::placeholder{color:#a7afa9}.primary-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;color:white;background:var(--teal);border-radius:6px;padding:13px 20px;font-size:11px;font-weight:600;min-height:44px}.primary-button:hover{background:#0b554e;box-shadow:0 3px 10px #126b6225}.search-submit{height:45px;padding:0 22px}.popular-searches{border-top:1px solid #f0f3ef;background:#fcfdfb;padding:12px 24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:9px}.popular-searches>span{color:#9ba59c;margin-right:2px}.popular-searches button{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e5ebe3;border-radius:4px;color:#71816f;font-size:9px;padding:5px 9px}.popular-searches button:hover{background:#eaf4ef}.directory-layout{display:grid;grid-template-columns:215px minmax(0,1fr);gap:26px;align-items:start}.filters{background:white;border:1px solid var(--border);border-radius:9px;overflow:hidden}.filter-heading{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding:18px}.filter-heading h2{display:flex;align-items:center;gap:8px;font-size:12px}.filter-heading h2>span{font-family:'DM Sans',sans-serif;font-weight:400;background:#eef3ed;color:#75826e;border-radius:4px;padding:2px 6px;font-size:9px;margin-left:2px}.text-button{background:transparent;padding:0;font-size:10px;color:#709378}.filters fieldset{margin:0 18px;padding:20px 0;border:0;border-bottom:1px solid #edf0e9;min-width:0}.filters legend{float:left;width:100%;margin-bottom:14px;font-size:10px;font-weight:650;color:#5a705e;padding:0}.checkbox-label{display:flex;align-items:flex-start;gap:8px;font-size:10px;color:#788575;line-height:1.5;clear:both}.checkbox-label+.checkbox-label{margin-top:15px}.checkbox-label input{accent-color:var(--teal);width:13px;height:13px;margin:1px 0 0;flex-shrink:0;cursor:pointer}.checkbox-label small{display:block;color:#a6afa2;font-size:9px;margin-top:5px}.checkbox-label>span>svg{margin-left:5px;vertical-align:middle;color:#96a78e}.select-wrap{position:relative;clear:both}.select-wrap select{width:100%;appearance:none;background:#fff;border:1px solid #e4e9e1;border-radius:5px;height:36px;padding:0 25px 0 10px;font-size:10px;color:#83907d;cursor:pointer}.select-wrap svg{pointer-events:none;position:absolute;right:9px;top:11px;color:#97a48f}.filter-tip{margin:18px;padding:13px 10px;display:flex;align-items:flex-start;gap:8px;background:#f7f8f2;border-radius:5px;color:#899877}.filter-tip p{font-size:9px;font-weight:600;line-height:1.7}.filter-tip p span{font-weight:400;color:#a0a88f}.results-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:19px;min-height:44px}.results-toolbar h2{font-size:15px;display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.3px}.result-number{font:500 10px 'DM Sans',sans-serif;letter-spacing:0;border:1px solid #e0e7dd;border-radius:5px;padding:2px 6px;color:#829177;background:#f2f5ee}.results-toolbar p{font-size:10px;color:#98a18f;margin-top:7px}.sort-label{display:flex;align-items:center;gap:7px;color:#9da597;font-size:9px;white-space:nowrap}.sort-label select{padding:7px 4px;color:#5d7358;font-size:10px;font-weight:500;border:0;background:transparent;max-width:125px;cursor:pointer}.provider-list{display:flex;flex-direction:column;gap:14px}.provider-card{padding:23px 23px 0;display:flex;gap:18px;background:white;border:1px solid var(--border);border-radius:9px;box-shadow:0 2px 3px #344c3504}.provider-card:hover{border-color:#cdded3;box-shadow:0 3px 12px #344c3508}.avatar{flex-shrink:0;position:relative;width:65px;height:72px;display:grid;place-items:center;border-radius:11px 11px 18px 11px;font:600 22px 'Manrope',sans-serif;letter-spacing:-1px}.sage{background:#e7eee6;color:#62826c}.lavender{background:#efebf5;color:#8b7b9d}.peach{background:#f8ede5;color:#ad8c73}.blue{background:#e9f0f4;color:#7493a5}.rose{background:#f5e9ec;color:#a67a84}.avatar-mark{position:absolute;right:-4px;bottom:0;background:#6c9982;border:2px solid white;color:white;width:17px;height:17px;border-radius:50%;display:grid;place-items:center}.provider-info{flex:1;min-width:0}.provider-heading{display:flex;justify-content:space-between;gap:10px}.provider-heading h3{line-height:1.4;font-size:14px;font-weight:750;letter-spacing:-.2px}.name-button{font:inherit;background:transparent;padding:0;text-align:left;letter-spacing:inherit}.name-button:hover{color:var(--teal);text-decoration:underline;text-underline-offset:3px}.specialty{color:#70947c;font-size:10px;margin-top:5px;font-weight:500}.save-button{display:grid;place-items:center;border-radius:50%;background:#fff;border:1px solid #e8ede5;color:#a7b49d;width:32px;height:32px;flex-shrink:0;margin-top:-3px}.save-button:hover{background:#f4f7ef}.save-button.is-saved{color:var(--teal);background:#eaf4ef;border-color:#cbded2}.save-button.is-saved svg{fill:#126b62;stroke:#126b62}.practice{margin-top:12px;color:#7c8878;font-size:10px}.location-line{display:flex;align-items:center;gap:5px;color:#9aa491;font-size:9px;margin-top:6px}.location-line svg{color:#a3af99}.provider-meta{display:flex;align-items:center;gap:16px;margin-top:13px;margin-bottom:17px}.badge{display:inline-flex;align-items:center;gap:5px;border-radius:4px;background:#edf6ed;color:#5c9568;padding:4px 7px;font-size:8px;font-weight:500}.badge.neutral{background:#f5efe6;color:#9a784e}.rating{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:#657358;font-weight:600}.rating svg{fill:#d7ad58;stroke:#d7ad58}.rating>span{color:#a8af9e;font-size:9px;font-weight:400;margin-left:2px}.card-bottom{border-top:1px solid #edf0e9;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0}.availability{display:flex;align-items:center;gap:6px;font-size:9px;color:#87977b;flex-wrap:wrap}.status-dot{background:#86aa79;border-radius:50%;width:5px;height:5px;flex-shrink:0}.status-dot.unavailable{background:#b3b5ab}.virtual-label{display:flex;align-items:center;gap:5px;border-left:1px solid #e5ebdf;padding-left:11px;margin-left:6px;color:#9aa88f}.details-button{display:flex;align-items:center;gap:13px;background:transparent;color:#527954;font-size:10px;font-weight:600;white-space:nowrap;padding:4px 0 4px 8px}.details-button:hover{color:var(--teal)}.results-footnote{display:flex;gap:9px;color:#a0aa98;padding:20px 7px 3px}.results-footnote p{font-size:9px;line-height:1.8;max-width:640px}.active-filters{display:flex;gap:7px;flex-wrap:wrap;margin:-4px 0 15px}.active-filters button{display:flex;gap:7px;align-items:center;border:1px solid #dce7dc;background:#eff5ed;padding:5px 9px;border-radius:20px;font-size:9px;color:#5c7859}.care-banner{display:flex;gap:18px;align-items:center;margin-top:30px;background:#eef3e9;border:1px solid #e3eada;border-radius:9px;padding:22px 26px}.care-banner-icon{color:#77956a;background:#e4ecd9;width:49px;height:49px;display:grid;place-items:center;border-radius:50%;flex-shrink:0}.care-banner h2{font-size:13px;color:#526b45;letter-spacing:-.2px}.care-banner p{font-size:10px;color:#98a38a;margin-top:7px}.care-banner button{margin-left:auto;display:flex;gap:14px;align-items:center;color:#648151;border:1px solid #d8e2ce;padding:11px 14px;border-radius:6px;background:#f8faf5;font-size:10px;font-weight:600;white-space:nowrap}.care-banner button:hover{background:#fff}footer{display:flex;justify-content:space-between;gap:20px;font-size:8px;color:#a7afa1;padding:25px 0;line-height:1.8}.footer-dot{margin:0 8px}.info-banner{display:flex;align-items:center;gap:12px;padding:14px 18px;margin-bottom:20px;border-radius:8px;background:#eaf3f1;color:#356b62;font-size:12px;line-height:1.6}.info-banner .icon-button{margin-left:auto}.error-banner{background:#fff3e4;border:1px solid #eed9b7;color:#805d26;padding:14px 18px;margin-bottom:20px;border-radius:8px;font-size:12px}.icon-button{background:transparent;display:grid;place-items:center;padding:6px;border-radius:5px;flex-shrink:0}.icon-button:hover{background:#e8efeb}.empty-state{text-align:center;background:white;border:1px dashed #d4dfd4;border-radius:9px;padding:48px 25px}.empty-icon{margin:0 auto 20px;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#edf4ec;color:#6a8d69}.empty-state h3{font-size:17px;margin-bottom:12px}.empty-state p{font-size:12px;color:#889582;line-height:1.8;margin-bottom:22px}.provider-dialog{border:1px solid #dfe8df;border-radius:15px;padding:0;max-width:640px;width:calc(100% - 32px);max-height:90vh;color:#344d3e;box-shadow:0 20px 90px #17382c30}.provider-dialog::backdrop{background:#142e2880;backdrop-filter:blur(3px)}.dialog-content{padding:35px;position:relative}.dialog-close{position:absolute;right:18px;top:18px}.avatar-large{width:80px;height:85px;margin-bottom:24px;font-size:28px}.provider-dialog h2{font-size:24px;letter-spacing:-.6px}.provider-dialog .specialty{font-size:12px;line-height:1.8;margin-top:9px}.specialty>span{color:#91a08c}.profile-tags{display:flex;gap:18px;align-items:center;margin:18px 0 26px}.provider-dialog h3{font-size:12px;margin:20px 0 10px}.provider-dialog p:not(.eyebrow):not(.specialty){font-size:12px;line-height:1.9;color:#7e8d77}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.demo-notice{display:flex;gap:10px;border-radius:7px;background:#f5f6ef;margin:22px 0;padding:14px;color:#93a080}.demo-notice p{font-size:10px!important}.demo-notice svg{margin-top:3px}.saved-action{background:#587b61}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.skip-link{position:fixed;left:12px;top:-60px;z-index:100;background:var(--teal);color:white;padding:12px;border-radius:5px}.skip-link:focus{top:12px}
+@media(min-width:1600px){main{padding-top:46px}.page-title-row{margin-bottom:36px}.directory-layout{grid-template-columns:235px minmax(0,1fr);gap:30px}.provider-card{padding:25px 27px 0}.provider-heading h3{font-size:16px}.provider-info .specialty{font-size:11px}.practice,.location-line{font-size:11px}.avatar{width:74px;height:82px}.card-bottom{padding:16px 0}.availability{font-size:10px}.provider-meta{margin-top:16px;margin-bottom:19px}.sidebar{width:258px}.main-shell{margin-left:258px}.nav-item{font-size:13px}}
+@media(max-width:1250px){.plan-chip{display:none}.topbar{padding:0 30px}main{padding:30px 30px 0}.sidebar{width:215px;padding-left:14px;padding-right:14px}.main-shell{margin-left:215px}.brand{font-size:23px;padding:0 7px}.directory-layout{grid-template-columns:190px minmax(0,1fr);gap:18px}.provider-card{padding:20px 16px 0;gap:13px}.avatar{width:52px;height:59px;font-size:18px}.provider-heading h3{font-size:12px}.availability{font-size:8px}.virtual-label{margin-left:0;padding-left:6px}.search-submit{padding:0 15px;font-size:10px}.search-form{gap:10px}.card-bottom{align-items:flex-start}.availability{row-gap:7px}.virtual-label{border:0}.care-banner{padding:20px;gap:13px}.care-banner h2{font-size:12px}.care-banner p{font-size:9px}}
+@media(max-width:1000px){.sidebar{width:76px;padding:24px 10px}.brand{padding:0;justify-content:center}.brand>span:last-child,.workspace-label,.nav-item>span,.sidebar-bottom{display:none}.brand-symbol{width:36px}.sidebar nav{margin-top:40px}.nav-item{justify-content:center;padding:14px 10px}.nav-item.active{box-shadow:inset 3px 0 #126b62}.main-shell{margin-left:76px}.topbar{height:72px}h1{font-size:26px}.directory-layout{grid-template-columns:185px minmax(0,1fr)}.search-form{flex-wrap:wrap}.search-field{flex:1;min-width:180px}.search-submit{margin-left:auto}.provider-card{gap:12px}.card-bottom{gap:10px;flex-wrap:wrap}.details-button{margin-left:auto}.virtual-label{padding:0}.provider-meta{gap:9px;flex-wrap:wrap}.care-banner button{font-size:9px;gap:8px}.care-banner-icon{display:none}}
+@media(max-width:700px){.sidebar{position:static;width:100%;height:auto;flex-direction:row;align-items:center;padding:14px 18px;border-right:0;border-bottom:1px solid var(--border);justify-content:space-between}.brand{gap:4px}.brand>span:last-child{display:block;font-size:19px}.brand-sub{font-size:7px;letter-spacing:2px}.brand-symbol{width:29px}.brand-symbol svg{width:24px}.sidebar nav{margin:0;flex-direction:row;gap:5px}.nav-item{display:none;padding:10px;min-height:0}.nav-item:has(.active-dot),.nav-item:has(.nav-count),.nav-item:nth-child(2),.nav-item:nth-child(3){display:flex}.nav-item.active{box-shadow:none}.nav-item>span{display:none}.app-shell{display:block}.main-shell{margin-left:0}.topbar{padding:0 20px;height:60px}.demo-pill{font-size:7px}.header-divider,.member-label{display:none}.topbar-right{gap:10px}.member-avatar{width:29px;height:29px;font-size:8px}.breadcrumb{font-size:10px;gap:8px}main{padding:26px 18px 0}.page-title-row{margin-bottom:22px}.eyebrow{font-size:8px;letter-spacing:1.5px;margin-bottom:10px}h1{font-size:25px;line-height:1.4;max-width:390px}.page-subtitle{font-size:11px;max-width:340px}.search-panel-heading{padding:18px 16px 0;gap:8px}.search-panel-heading h2{font-size:12px}.directory-label{display:none}.search-form{padding:20px 16px 16px;gap:14px}.search-field,.search-field.location-field{flex:1 1 100%;min-width:0}.search-submit{width:100%;font-size:12px}.input-wrap input{font-size:12px}.popular-searches{padding:12px 16px;gap:7px}.popular-searches>span{width:100%;margin-bottom:2px}.search-panel{margin-bottom:22px}.directory-layout{display:block}.filters{margin-bottom:23px;display:flex;flex-wrap:wrap;gap:0 15px;padding:0 16px}.filter-heading{width:100%;padding:14px 0}.filters fieldset{margin:0;padding:15px 0;flex:1 1 42%;border-bottom:0}.filters legend{font-size:10px}.checkbox-label{font-size:10px}.checkbox-label small{font-size:8px}.checkbox-label+.checkbox-label{margin-top:12px}.filter-tip{display:none}.results-toolbar h2{font-size:14px}.results-toolbar p{font-size:9px}.sort-label{font-size:8px;gap:0}.sort-label select{font-size:9px;max-width:110px}.provider-card{padding:18px 14px 0;gap:12px}.avatar{width:47px;height:56px;font-size:17px}.provider-heading h3{font-size:12px}.specialty{font-size:10px}.save-button{width:29px;height:29px}.provider-meta{margin-bottom:13px}.practice{line-height:1.6}.card-bottom{padding:12px 0;gap:12px}.availability{font-size:8px;column-gap:5px}.details-button{font-size:10px}.virtual-label{margin-left:4px}.care-banner{margin-top:25px;flex-wrap:wrap;padding:20px}.care-banner h2{font-size:12px;line-height:1.6}.care-banner p{font-size:10px;line-height:1.8}.care-banner button{margin-left:0;font-size:10px;margin-top:3px}footer{flex-direction:column;gap:7px;padding:22px 0;font-size:8px}.dialog-content{padding:26px 22px}.provider-dialog h2{font-size:21px}.detail-grid{grid-template-columns:1fr;gap:0}.profile-tags{flex-wrap:wrap}.provider-dialog .primary-button{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+    [hidden]{display:none!important}
+    .nav-symbol{font-size:20px;line-height:1;width:22px;text-align:center}
+    .input-wrap input{padding-left:14px}
+    .offline-notice{margin-bottom:22px;font-size:12px;line-height:1.8}
+    .offline-notice strong{color:#335d4d}
+    .offline-nav.nav-item{display:flex}
+    .offline-nav.active{box-shadow:inset 3px 0 #126b62}
+    .rating{color:#6b7049}.rating>span{color:#687565}
+    .location-line,.availability{color:#687565}
+    .avatar-mark{display:none}
+    @media(max-width:700px){.offline-nav .nav-symbol{display:block}.offline-nav{font-size:11px}}
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#main"><span class="brand-symbol" aria-hidden="true">+</span><span>evergreen<span class="brand-sub">HEALTH PLAN</span></span></a>
+    <p class="workspace-label">YOUR MEMBER PORTAL</p>
+    <nav aria-label="Main navigation">
+      <button class="nav-item offline-nav active" data-view="directory" aria-label="Find care" aria-current="page"><span class="nav-symbol" aria-hidden="true">&#9906;</span><span>Find care</span></button>
+      <button class="nav-item offline-nav" data-view="saved" aria-label="Saved providers"><span class="nav-symbol" aria-hidden="true">&#9825;</span><span>Saved providers</span></button>
+    </nav>
+    <div class="sidebar-bottom"><div class="support-card"><h3>A little help goes a long way.</h3><p>Search by name, specialty, city, or ZIP. Save a provider to come back later.</p></div><p class="secure-label">Offline demo · Synthetic data</p></div>
+  </aside>
+  <div class="main-shell">
+    <header class="topbar"><div class="breadcrumb">Member portal / <span id="breadcrumb">Find care</span></div><span class="demo-pill">OFFLINE DEMO</span></header>
+    <main id="main">
+      <div class="page-title-row"><div><p class="eyebrow">YOUR HEALTH. YOUR PEOPLE.</p><h1 id="page-title">Good care starts with the right provider.</h1><p class="page-subtitle">Find someone who fits your needs, your life, and your health plan.</p></div></div>
+      <p class="offline-notice"><strong>Fictional demo directory.</strong> Network status, ratings, reviews, and availability are simulated. No benefits confirmation, appointment booking, or medical advice. No external requests.</p>
+      <div id="storage-error" class="error-banner" role="alert" hidden></div>
+      <section class="search-panel" aria-label="Search provider directory">
+        <div class="search-panel-heading"><h2>Find your next care connection</h2><span class="directory-label">PROVIDER DIRECTORY</span></div>
+        <form id="search-form" class="search-form">
+          <div class="search-field"><label for="query">Provider, specialty, or practice</label><div class="input-wrap"><input id="query" placeholder="e.g. primary care, Alex Morgan"></div></div>
+          <div class="search-field location-field"><label for="location">City or ZIP code</label><div class="input-wrap"><input id="location" placeholder="e.g. Seattle or 98101"></div></div>
+          <button type="submit" class="primary-button search-submit">Search providers</button>
+        </form>
+        <div class="popular-searches"><span>Popular searches</span><button data-specialty="Primary care">Primary care</button><button data-specialty="Mental health">Mental health</button><button data-specialty="Pediatrics">Pediatrics</button></div>
+      </section>
+      <div class="directory-layout">
+        <aside class="filters" aria-label="Filter providers">
+          <div class="filter-heading"><h2>Filters</h2><button class="text-button" id="reset">Reset</button></div>
+          <fieldset><legend>Coverage</legend><label class="checkbox-label"><input id="inNetwork" type="checkbox" checked><span>In-network providers only<small>Simulated network status</small></span></label></fieldset>
+          <fieldset><legend>Specialty</legend><div class="select-wrap"><select id="specialty" aria-label="Specialty"><option value="">All specialties</option></select></div></fieldset>
+          <fieldset><legend>Availability &amp; visit type</legend><label class="checkbox-label"><input id="accepting" type="checkbox"><span>Accepting new patients</span></label><label class="checkbox-label"><input id="virtual" type="checkbox"><span>Offers virtual visits</span></label></fieldset>
+          <fieldset><legend>Language</legend><div class="select-wrap"><select id="language" aria-label="Language"><option value="">Any language</option></select></div></fieldset>
+          <div class="filter-tip"><p>A good fit matters.<br><span>View profiles for languages and care options.</span></p></div>
+        </aside>
+        <section class="results-section" aria-label="Provider results">
+          <div class="results-toolbar"><div><h2 id="results-title">Providers for you</h2><p id="result-count" role="status"></p></div><label class="sort-label">Sort by<select id="sort"><option value="recommended">Recommended</option><option value="rating">Highest rated</option><option value="name">Name A-Z</option></select></label></div>
+          <div class="active-filters" id="applied-search" aria-label="Applied search"></div>
+          <div class="provider-list" id="results"></div>
+          <div id="empty" class="empty-state" hidden><h3>No matching providers</h3><p id="empty-message">Try a different search or broaden your filters.</p><button id="empty-action" class="primary-button">Reset search</button></div>
+          <div class="results-footnote"><p>All provider information is fictional. Saved selections are demo preferences stored only in this browser; file-based storage behavior depends on your browser.</p></div>
+        </section>
+      </div>
+      <section class="care-banner"><div><h2>A healthier you starts with a conversation.</h2><p>Your primary care provider is your partner in everyday well-being.</p></div><button id="primary-care">Find primary care</button></section>
+      <footer><span>Evergreen Health. Fictional demonstration brand.</span><span>No real member or medical data.</span></footer>
+    </main>
+  </div>
+</div>
+<dialog id="profile" class="provider-dialog" aria-labelledby="profile-title">
+  <div class="dialog-content">
+    <button id="close-profile" class="icon-button dialog-close" aria-label="Close provider details" autofocus>&#10005;</button>
+    <div id="profile-avatar" class="avatar avatar-large"></div>
+    <p class="eyebrow">FICTIONAL PROVIDER PROFILE</p>
+    <h2 id="profile-title"></h2><p id="profile-specialty" class="specialty"></p>
+    <h3>A little about this provider</h3><p id="profile-about"></p>
+    <div class="detail-grid"><div><h3>Office location</h3><p id="profile-address"></p></div><div><h3>Languages</h3><p id="profile-languages"></p><h3>Simulated care options</h3><p id="profile-options"></p></div></div>
+    <div class="demo-notice"><p>Fictional provider, address, network status, ratings, and availability. Scheduling and calls are not available in this demo.</p></div>
+    <button id="profile-save" class="primary-button"></button><p id="profile-storage-error" role="alert" hidden></p>
+  </div>
+</dialog>
+<span class="sr-only" id="announcement" role="status"></span>
+<noscript>This interactive offline directory requires JavaScript enabled in your browser.</noscript>
+<script>
+'use strict';
+                           
+             
+               
+                      
+                    
+                   
+                  
+               
+              
+                                           
+                      
+                     
+                   
+                 
+                  
+                   
+                
+                
+ 
+
+const providers             = [
+  {
+    id: 'p-01', name: 'Alex Morgan', credentials: 'MD', specialty: 'Primary care',
+    practice: 'Willow Family Medicine', address: '120 Example Avenue',
+    city: 'Seattle', zip: '98101', network: 'In network',
+    languages: ['English', 'Spanish'], accepting: true, virtual: true,
+    rating: 4.9, reviews: 128, initials: 'AM', color: 'sage',
+    about: 'A whole-person approach to everyday health, preventive visits, and long-term wellness. Partners with adults to build care plans that fit their lives.',
+  },
+  {
+    id: 'p-02', name: 'Samira Patel', credentials: 'MD', specialty: 'Cardiology',
+    practice: 'Evergreen Heart Center', address: '240 Sample Street',
+    city: 'Seattle', zip: '98104', network: 'In network',
+    languages: ['English', 'Hindi'], accepting: true, virtual: true,
+    rating: 4.8, reviews: 96, initials: 'SP', color: 'lavender',
+    about: 'Focuses on heart health, preventive cardiology, and helping adults understand their cardiovascular care options.',
+  },
+  {
+    id: 'p-03', name: 'Jordan Lee', credentials: 'DO', specialty: 'Primary care',
+    practice: 'Northside Wellness Clinic', address: '360 Demo Lane',
+    city: 'Seattle', zip: '98103', network: 'In network',
+    languages: ['English', 'Korean'], accepting: true, virtual: false,
+    rating: 4.9, reviews: 84, initials: 'JL', color: 'peach',
+    about: 'Provides relationship-centered primary care, routine checkups, and preventive health support for adults and families.',
+  },
+  {
+    id: 'p-04', name: 'Taylor Brooks', credentials: 'PhD', specialty: 'Mental health',
+    practice: 'Open Path Counseling', address: '480 Example Way',
+    city: 'Bellevue', zip: '98004', network: 'In network',
+    languages: ['English'], accepting: true, virtual: true,
+    rating: 4.9, reviews: 72, initials: 'TB', color: 'blue',
+    about: 'Offers a welcoming space for adults seeking support with stress, life transitions, and emotional well-being.',
+  },
+  {
+    id: 'p-05', name: 'Casey Rivera', credentials: 'MD', specialty: 'Dermatology',
+    practice: 'Clearview Skin Clinic', address: '510 Sample Boulevard',
+    city: 'Seattle', zip: '98101', network: 'In network',
+    languages: ['English', 'Spanish'], accepting: false, virtual: true,
+    rating: 4.7, reviews: 113, initials: 'CR', color: 'rose',
+    about: 'Specializes in general dermatology, skin health education, and preventive skin examinations for adults.',
+  },
+  {
+    id: 'p-06', name: 'Robin Chen', credentials: 'MD', specialty: 'Pediatrics',
+    practice: 'Little Sprout Pediatrics', address: '620 Demo Court',
+    city: 'Redmond', zip: '98052', network: 'In network',
+    languages: ['English', 'Mandarin'], accepting: true, virtual: false,
+    rating: 4.8, reviews: 65, initials: 'RC', color: 'sage',
+    about: 'Supports children and their families with well-child visits, preventive care, and age-appropriate health guidance.',
+  },
+  {
+    id: 'p-07', name: 'Jamie Okafor', credentials: 'MD', specialty: 'Orthopedics',
+    practice: 'Summit Movement Center', address: '730 Example Drive',
+    city: 'Bellevue', zip: '98004', network: 'Out of network',
+    languages: ['English', 'French'], accepting: true, virtual: false,
+    rating: 4.6, reviews: 58, initials: 'JO', color: 'peach',
+    about: 'Focuses on musculoskeletal health, joint concerns, and helping adults explore options for improved movement.',
+  },
+  {
+    id: 'p-08', name: 'Avery Wilson', credentials: 'MD', specialty: 'Primary care',
+    practice: 'Harbor Community Health', address: '840 Sample Place',
+    city: 'Tacoma', zip: '98402', network: 'In network',
+    languages: ['English', 'French'], accepting: false, virtual: true,
+    rating: 4.8, reviews: 91, initials: 'AW', color: 'lavender',
+    about: 'Provides adult primary care with an emphasis on prevention, continuity, and clear conversations about health.',
+  },
+];
+
+                          
+                
+                   
+                    
+                   
+                     
+                     
+                   
+ 
+
+const defaultFilters          = {
+  query: '', location: '', specialty: '', language: '',
+  inNetwork: true, accepting: false, virtual: false,
+};
+
+const normalize = (value        ) => value.trim().toLocaleLowerCase('en-US');
+
+function searchProviders(directory            , filters         )             {
+  const terms = normalize(filters.query).split(/\s+/).filter(Boolean);
+  const location = normalize(filters.location);
+  return directory.filter((provider) => {
+    const text = normalize([
+      provider.name, provider.credentials, provider.specialty, provider.practice,
+      ...provider.languages,
+    ].join(' '));
+    return terms.every((term) => text.includes(term))
+      && (!location || normalize(`${provider.city} ${provider.zip}`).includes(location))
+      && (!filters.specialty || provider.specialty === filters.specialty)
+      && (!filters.language || provider.languages.includes(filters.language))
+      && (!filters.inNetwork || provider.network === 'In network')
+      && (!filters.accepting || provider.accepting)
+      && (!filters.virtual || provider.virtual);
+  });
+}
+
+
+const byId = (id) => document.getElementById(id);
+const storageKey = 'evergreen-demo-saved-providers';
+let filters = { ...defaultFilters };
+let view = 'directory';
+let saved = [];
+let selected = null;
+let profileOpener = null;
+let storageError = '';
+
+function showStorageError(message) {
+  storageError = message;
+  for (const id of ['storage-error', 'profile-storage-error']) {
+    byId(id).textContent = message;
+    byId(id).hidden = !message;
+  }
+}
+
+try {
+  const stored = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
+  if (!Array.isArray(stored) || !stored.every((id) => typeof id === 'string')) {
+    throw new Error('Invalid saved-provider format');
+  }
+  saved = stored.filter((id) => providers.some((provider) => provider.id === id));
+} catch {
+  showStorageError('Saved providers could not be loaded. Storage may be unavailable or invalid. New selections remain in this session if storage is blocked.');
+}
+
+for (const [id, values] of [
+  ['specialty', providers.map((provider) => provider.specialty)],
+  ['language', providers.flatMap((provider) => provider.languages)],
+]) {
+  for (const value of [...new Set(values)].sort()) byId(id).add(new Option(value, value));
+}
+
+function reset() {
+  filters = { ...defaultFilters, inNetwork: view === 'directory' };
+  byId('search-form').reset();
+  for (const key of ['specialty', 'language']) byId(key).value = '';
+  for (const key of ['inNetwork', 'accepting', 'virtual']) byId(key).checked = filters[key];
+  render();
+}
+
+function changeView(next) {
+  view = next;
+  for (const button of document.querySelectorAll('[data-view]')) {
+    const active = button.dataset.view === view;
+    button.classList.toggle('active', active);
+    if (active) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
+  }
+  byId('page-title').textContent = view === 'saved' ? 'Your care, a little closer.' : 'Good care starts with the right provider.';
+  byId('breadcrumb').textContent = view === 'saved' ? 'Saved providers' : 'Find care';
+  byId('results-title').textContent = view === 'saved' ? 'Saved providers' : 'Providers for you';
+  reset();
+}
+
+function saveButtonLabel(provider) {
+  return `${saved.includes(provider.id) ? 'Unsave' : 'Save'} Dr. ${provider.name}`;
+}
+
+function toggleSaved(provider) {
+  const wasSaved = saved.includes(provider.id);
+  saved = wasSaved ? saved.filter((id) => id !== provider.id) : [...saved, provider.id];
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(saved));
+    showStorageError('');
+  } catch {
+    showStorageError('Selections are saved only for this session. Browser storage is unavailable.');
+  }
+  byId('announcement').textContent = `Dr. ${provider.name} ${wasSaved ? 'removed from' : 'added to'} saved providers.`;
+  render();
+  if (selected) byId('profile-save').textContent = saveButtonLabel(selected);
+}
+
+function openProfile(provider, opener) {
+  selected = provider;
+  profileOpener = opener;
+  byId('profile-avatar').className = `avatar avatar-large ${provider.color}`;
+  byId('profile-avatar').textContent = provider.initials;
+  byId('profile-title').textContent = `Dr. ${provider.name}, ${provider.credentials}`;
+  byId('profile-specialty').textContent = `${provider.specialty} | ${provider.practice}`;
+  byId('profile-about').textContent = provider.about;
+  byId('profile-address').textContent = `${provider.address}, ${provider.city}, WA ${provider.zip}`;
+  byId('profile-languages').textContent = provider.languages.join(', ');
+  byId('profile-options').textContent = `${provider.network} (simulated). ${provider.accepting ? 'Accepting' : 'Not accepting'} new patients. ${provider.virtual ? 'Virtual and in-person' : 'In-person'} visits. Demo rating: ${provider.rating.toFixed(1)} (${provider.reviews} fictional reviews).`;
+  byId('profile-save').textContent = saveButtonLabel(provider);
+  showStorageError(storageError);
+  byId('profile').showModal();
+}
+
+function make(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function render() {
+  const focused = document.activeElement;
+  const focusKey = focused?.dataset.focusKey;
+  let matches = searchProviders(providers, filters).filter((provider) => view !== 'saved' || saved.includes(provider.id));
+  if (byId('sort').value === 'name') matches.sort((a, b) => a.name.localeCompare(b.name));
+  if (byId('sort').value === 'rating') matches.sort((a, b) => b.rating - a.rating || b.reviews - a.reviews);
+  byId('result-count').textContent = `${matches.length} ${matches.length === 1 ? 'provider matches' : 'providers match'} your preferences`;
+  byId('applied-search').textContent = [filters.query && `Search: ${filters.query}`, filters.location && `Location: ${filters.location}`].filter(Boolean).join(' | ');
+  byId('results').replaceChildren();
+  for (const provider of matches) {
+    const card = make('article', 'provider-card');
+    const avatar = make('div', `avatar ${provider.color}`, provider.initials);
+    avatar.setAttribute('aria-hidden', 'true');
+    const info = make('div', 'provider-info');
+    const heading = make('div', 'provider-heading');
+    const title = make('h3');
+    const name = make('button', 'name-button', `Dr. ${provider.name}, ${provider.credentials}`);
+    name.dataset.focusKey = `profile-${provider.id}`;
+    name.addEventListener('click', () => openProfile(provider, name));
+    title.append(name);
+    const save = make('button', `save-button ${saved.includes(provider.id) ? 'is-saved' : ''}`, saved.includes(provider.id) ? '\u2665' : '\u2661');
+    save.dataset.focusKey = `save-${provider.id}`;
+    save.setAttribute('aria-label', saveButtonLabel(provider));
+    save.setAttribute('aria-pressed', String(saved.includes(provider.id)));
+    save.addEventListener('click', () => toggleSaved(provider));
+    heading.append(title, save);
+    const meta = make('div', 'provider-meta');
+    meta.append(make('span', `badge ${provider.network === 'In network' ? '' : 'neutral'}`, `${provider.network} (demo)`), make('span', 'rating', `${provider.rating.toFixed(1)} / 5 · ${provider.reviews} demo reviews`));
+    const bottom = make('div', 'card-bottom');
+    const details = make('button', 'details-button', 'View profile');
+    details.dataset.focusKey = `details-${provider.id}`;
+    details.addEventListener('click', () => openProfile(provider, details));
+    bottom.append(make('span', 'availability', `${provider.accepting ? 'Accepting' : 'Not accepting'} new patients${provider.virtual ? ' · Virtual visits' : ''} (simulated)`), details);
+    info.append(heading, make('p', 'specialty', provider.specialty), make('p', 'practice', provider.practice), make('p', 'location-line', `${provider.city}, WA ${provider.zip}`), meta, bottom);
+    card.append(avatar, info);
+    byId('results').append(card);
+  }
+  const noSaved = view === 'saved' && saved.length === 0;
+  byId('empty').hidden = matches.length > 0;
+  byId('empty-message').textContent = noSaved ? 'Save a provider from Find care to see them here.' : 'Try a different search or broaden your filters.';
+  byId('empty-action').textContent = noSaved ? 'Explore providers' : 'Reset search';
+  if (focusKey) {
+    const replacement = [...document.querySelectorAll('[data-focus-key]')].find((node) => node.dataset.focusKey === focusKey);
+    (replacement ?? byId('query')).focus();
+  }
+}
+
+byId('search-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  filters = { ...filters, query: byId('query').value, location: byId('location').value };
+  render();
+});
+for (const key of ['specialty', 'language', 'inNetwork', 'accepting', 'virtual']) {
+  byId(key).addEventListener('change', (event) => {
+    filters[key] = event.target.type === 'checkbox' ? event.target.checked : event.target.value;
+    render();
+  });
+}
+for (const button of document.querySelectorAll('[data-view]')) button.addEventListener('click', () => changeView(button.dataset.view));
+for (const button of document.querySelectorAll('[data-specialty]')) button.addEventListener('click', () => {
+  reset();
+  filters.specialty = button.dataset.specialty;
+  byId('specialty').value = filters.specialty;
+  render();
+});
+byId('sort').addEventListener('change', render);
+byId('reset').addEventListener('click', reset);
+byId('empty-action').addEventListener('click', () => view === 'saved' && saved.length === 0 ? changeView('directory') : reset());
+byId('primary-care').addEventListener('click', () => {
+  changeView('directory');
+  filters.specialty = 'Primary care';
+  filters.accepting = true;
+  byId('specialty').value = filters.specialty;
+  byId('accepting').checked = true;
+  render();
+  byId('specialty').focus();
+});
+byId('close-profile').addEventListener('click', () => byId('profile').close());
+byId('profile').addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    byId('profile').close();
+  }
+});
+byId('profile').addEventListener('click', (event) => { if (event.target === byId('profile')) byId('profile').close(); });
+byId('profile').addEventListener('close', () => {
+  const key = profileOpener?.dataset.focusKey;
+  selected = null;
+  const opener = [...document.querySelectorAll('[data-focus-key]')].find((node) => node.dataset.focusKey === key);
+  (opener ?? byId('query')).focus();
+});
+byId('profile-save').addEventListener('click', () => { if (selected) toggleSaved(selected); });
+render();
+</script>
+</body>
+</html>
