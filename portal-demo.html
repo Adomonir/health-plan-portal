@@ -13,6 +13,8 @@
 @media(max-width:1000px){.sidebar{width:76px;padding:24px 10px}.brand{padding:0;justify-content:center}.brand>span:last-child,.workspace-label,.nav-item>span,.sidebar-bottom{display:none}.brand-symbol{width:36px}.sidebar nav{margin-top:40px}.nav-item{justify-content:center;padding:14px 10px}.nav-item.active{box-shadow:inset 3px 0 #126b62}.main-shell{margin-left:76px}.topbar{height:72px}h1{font-size:26px}.directory-layout{grid-template-columns:185px minmax(0,1fr)}.search-form{flex-wrap:wrap}.search-field{flex:1;min-width:180px}.search-submit{margin-left:auto}.provider-card{gap:12px}.card-bottom{gap:10px;flex-wrap:wrap}.details-button{margin-left:auto}.virtual-label{padding:0}.provider-meta{gap:9px;flex-wrap:wrap}.care-banner button{font-size:9px;gap:8px}.care-banner-icon{display:none}}
 @media(max-width:700px){.sidebar{position:static;width:100%;height:auto;flex-direction:row;align-items:center;padding:14px 18px;border-right:0;border-bottom:1px solid var(--border);justify-content:space-between}.brand{gap:4px}.brand>span:last-child{display:block;font-size:19px}.brand-sub{font-size:7px;letter-spacing:2px}.brand-symbol{width:29px}.brand-symbol svg{width:24px}.sidebar nav{margin:0;flex-direction:row;gap:5px}.nav-item{display:none;padding:10px;min-height:0}.nav-item:has(.active-dot),.nav-item:has(.nav-count),.nav-item:nth-child(2),.nav-item:nth-child(3){display:flex}.nav-item.active{box-shadow:none}.nav-item>span{display:none}.app-shell{display:block}.main-shell{margin-left:0}.topbar{padding:0 20px;height:60px}.demo-pill{font-size:7px}.header-divider,.member-label{display:none}.topbar-right{gap:10px}.member-avatar{width:29px;height:29px;font-size:8px}.breadcrumb{font-size:10px;gap:8px}main{padding:26px 18px 0}.page-title-row{margin-bottom:22px}.eyebrow{font-size:8px;letter-spacing:1.5px;margin-bottom:10px}h1{font-size:25px;line-height:1.4;max-width:390px}.page-subtitle{font-size:11px;max-width:340px}.search-panel-heading{padding:18px 16px 0;gap:8px}.search-panel-heading h2{font-size:12px}.directory-label{display:none}.search-form{padding:20px 16px 16px;gap:14px}.search-field,.search-field.location-field{flex:1 1 100%;min-width:0}.search-submit{width:100%;font-size:12px}.input-wrap input{font-size:12px}.popular-searches{padding:12px 16px;gap:7px}.popular-searches>span{width:100%;margin-bottom:2px}.search-panel{margin-bottom:22px}.directory-layout{display:block}.filters{margin-bottom:23px;display:flex;flex-wrap:wrap;gap:0 15px;padding:0 16px}.filter-heading{width:100%;padding:14px 0}.filters fieldset{margin:0;padding:15px 0;flex:1 1 42%;border-bottom:0}.filters legend{font-size:10px}.checkbox-label{font-size:10px}.checkbox-label small{font-size:8px}.checkbox-label+.checkbox-label{margin-top:12px}.filter-tip{display:none}.results-toolbar h2{font-size:14px}.results-toolbar p{font-size:9px}.sort-label{font-size:8px;gap:0}.sort-label select{font-size:9px;max-width:110px}.provider-card{padding:18px 14px 0;gap:12px}.avatar{width:47px;height:56px;font-size:17px}.provider-heading h3{font-size:12px}.specialty{font-size:10px}.save-button{width:29px;height:29px}.provider-meta{margin-bottom:13px}.practice{line-height:1.6}.card-bottom{padding:12px 0;gap:12px}.availability{font-size:8px;column-gap:5px}.details-button{font-size:10px}.virtual-label{margin-left:4px}.care-banner{margin-top:25px;flex-wrap:wrap;padding:20px}.care-banner h2{font-size:12px;line-height:1.6}.care-banner p{font-size:10px;line-height:1.8}.care-banner button{margin-left:0;font-size:10px;margin-top:3px}footer{flex-direction:column;gap:7px;padding:22px 0;font-size:8px}.dialog-content{padding:26px 22px}.provider-dialog h2{font-size:21px}.detail-grid{grid-template-columns:1fr;gap:0}.profile-tags{flex-wrap:wrap}.provider-dialog .primary-button{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.active-filters button{max-width:100%;text-align:left;overflow-wrap:anywhere;min-width:0}
+.active-filters button:hover{background:#e2eee0}
 
     [hidden]{display:none!important}
     .nav-symbol{font-size:20px;line-height:1;width:22px;text-align:center}
@@ -49,14 +51,14 @@
         <div class="search-panel-heading"><h2>Find your next care connection</h2><span class="directory-label">PROVIDER DIRECTORY</span></div>
         <form id="search-form" class="search-form">
           <div class="search-field"><label for="query">Provider, specialty, or practice</label><div class="input-wrap"><input id="query" placeholder="e.g. primary care, Alex Morgan"></div></div>
-          <div class="search-field location-field"><label for="location">City or ZIP code</label><div class="input-wrap"><input id="location" placeholder="e.g. Seattle or 98101"></div></div>
+          <div class="search-field location-field"><label for="location">City or ZIP code</label><div class="input-wrap"><input id="location" list="location-suggestions" placeholder="e.g. Seattle or 98101"><datalist id="location-suggestions"></datalist></div></div>
           <button type="submit" class="primary-button search-submit">Search providers</button>
         </form>
         <div class="popular-searches"><span>Popular searches</span><button data-specialty="Primary care">Primary care</button><button data-specialty="Mental health">Mental health</button><button data-specialty="Pediatrics">Pediatrics</button></div>
       </section>
       <div class="directory-layout">
         <aside class="filters" aria-label="Filter providers">
-          <div class="filter-heading"><h2>Filters</h2><button class="text-button" id="reset">Reset</button></div>
+          <div class="filter-heading"><h2>Filters <span id="filter-count" role="status"></span></h2><button class="text-button" id="reset">Reset</button></div>
           <fieldset><legend>Coverage</legend><label class="checkbox-label"><input id="inNetwork" type="checkbox" checked><span>In-network providers only<small>Simulated network status</small></span></label></fieldset>
           <fieldset><legend>Specialty</legend><div class="select-wrap"><select id="specialty" aria-label="Specialty"><option value="">All specialties</option></select></div></fieldset>
           <fieldset><legend>Availability &amp; visit type</legend><label class="checkbox-label"><input id="accepting" type="checkbox"><span>Accepting new patients</span></label><label class="checkbox-label"><input id="virtual" type="checkbox"><span>Offers virtual visits</span></label></fieldset>
@@ -64,7 +66,7 @@
           <div class="filter-tip"><p>A good fit matters.<br><span>View profiles for languages and care options.</span></p></div>
         </aside>
         <section class="results-section" aria-label="Provider results">
-          <div class="results-toolbar"><div><h2 id="results-title">Providers for you</h2><p id="result-count" role="status"></p></div><label class="sort-label">Sort by<select id="sort"><option value="recommended">Recommended</option><option value="rating">Highest rated</option><option value="name">Name A-Z</option></select></label></div>
+          <div class="results-toolbar"><div><h2><span id="results-title">Providers for you</span><span id="result-number" class="result-number" aria-hidden="true"></span></h2><p id="result-count" role="status"></p></div><label class="sort-label">Sort by<select id="sort"><option value="recommended">Directory order</option><option value="rating">Highest rated</option><option value="name">Name A-Z</option></select></label></div>
           <div class="active-filters" id="applied-search" aria-label="Applied search"></div>
           <div class="provider-list" id="results"></div>
           <div id="empty" class="empty-state" hidden><h3>No matching providers</h3><p id="empty-message">Try a different search or broaden your filters.</p><button id="empty-action" class="primary-button">Reset search</button></div>
@@ -196,6 +198,10 @@ const defaultFilters          = {
 
 const normalize = (value        ) => value.trim().toLocaleLowerCase('en-US');
 
+function locationSuggestions(directory            )           {
+  return [...new Set(directory.flatMap(({ city, zip }) => [city, zip]))].sort();
+}
+
 function searchProviders(directory            , filters         )             {
   const terms = normalize(filters.query).split(/\s+/).filter(Boolean);
   const location = normalize(filters.location);
@@ -248,6 +254,7 @@ for (const [id, values] of [
 ]) {
   for (const value of [...new Set(values)].sort()) byId(id).add(new Option(value, value));
 }
+for (const value of locationSuggestions(providers)) byId('location-suggestions').append(new Option(value, value));
 
 function reset() {
   filters = { ...defaultFilters, inNetwork: view === 'directory' };
@@ -318,8 +325,44 @@ function render() {
   let matches = searchProviders(providers, filters).filter((provider) => view !== 'saved' || saved.includes(provider.id));
   if (byId('sort').value === 'name') matches.sort((a, b) => a.name.localeCompare(b.name));
   if (byId('sort').value === 'rating') matches.sort((a, b) => b.rating - a.rating || b.reviews - a.reviews);
+  const filterCount = Number(filters.inNetwork) + Number(filters.accepting) + Number(filters.virtual)
+    + Number(Boolean(filters.specialty)) + Number(Boolean(filters.language));
+  byId('filter-count').textContent = `${filterCount} active ${filterCount === 1 ? 'filter' : 'filters'}`;
+  byId('result-number').textContent = matches.length;
   byId('result-count').textContent = `${matches.length} ${matches.length === 1 ? 'provider matches' : 'providers match'} your preferences`;
-  byId('applied-search').textContent = [filters.query && `Search: ${filters.query}`, filters.location && `Location: ${filters.location}`].filter(Boolean).join(' | ');
+  const applied = byId('applied-search');
+  applied.replaceChildren();
+  for (const [key, label] of [
+    ['query', `Search: ${filters.query}`],
+    ['location', `Location: ${filters.location}`],
+    ['specialty', `Specialty: ${filters.specialty}`],
+    ['language', `Language: ${filters.language}`],
+    ['inNetwork', 'In-network providers only'],
+    ['accepting', 'Accepting new patients'],
+    ['virtual', 'Offers virtual visits'],
+  ]) {
+    if (!filters[key]) continue;
+    const button = make('button', '', label);
+    button.type = 'button';
+    button.setAttribute('aria-label', `Remove ${label} filter`);
+    const close = make('span', '', '\u00d7');
+    close.setAttribute('aria-hidden', 'true');
+    button.append(close);
+    button.addEventListener('click', () => {
+      const control = byId(key);
+      if (control.type === 'checkbox') {
+        filters[key] = false;
+        control.checked = false;
+      } else {
+        filters[key] = '';
+        control.value = '';
+      }
+      render();
+      control.focus();
+    });
+    applied.append(button);
+  }
+  applied.hidden = !applied.childElementCount;
   byId('results').replaceChildren();
   for (const provider of matches) {
     const card = make('article', 'provider-card');

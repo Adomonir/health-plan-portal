@@ -102,6 +102,10 @@ export const defaultFilters: Filters = {
 
 const normalize = (value: string) => value.trim().toLocaleLowerCase('en-US');
 
+export function locationSuggestions(directory: Provider[]): string[] {
+  return [...new Set(directory.flatMap(({ city, zip }) => [city, zip]))].sort();
+}
+
 export function searchProviders(directory: Provider[], filters: Filters): Provider[] {
   const terms = normalize(filters.query).split(/\s+/).filter(Boolean);
   const location = normalize(filters.location);

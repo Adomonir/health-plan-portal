@@ -42,14 +42,14 @@
         <div class="search-panel-heading"><h2>Find your next care connection</h2><span class="directory-label">PROVIDER DIRECTORY</span></div>
         <form id="search-form" class="search-form">
           <div class="search-field"><label for="query">Provider, specialty, or practice</label><div class="input-wrap"><input id="query" placeholder="e.g. primary care, Alex Morgan"></div></div>
-          <div class="search-field location-field"><label for="location">City or ZIP code</label><div class="input-wrap"><input id="location" placeholder="e.g. Seattle or 98101"></div></div>
+          <div class="search-field location-field"><label for="location">City or ZIP code</label><div class="input-wrap"><input id="location" list="location-suggestions" placeholder="e.g. Seattle or 98101"><datalist id="location-suggestions"></datalist></div></div>
           <button type="submit" class="primary-button search-submit">Search providers</button>
         </form>
         <div class="popular-searches"><span>Popular searches</span><button data-specialty="Primary care">Primary care</button><button data-specialty="Mental health">Mental health</button><button data-specialty="Pediatrics">Pediatrics</button></div>
       </section>
       <div class="directory-layout">
         <aside class="filters" aria-label="Filter providers">
-          <div class="filter-heading"><h2>Filters</h2><button class="text-button" id="reset">Reset</button></div>
+          <div class="filter-heading"><h2>Filters <span id="filter-count" role="status"></span></h2><button class="text-button" id="reset">Reset</button></div>
           <fieldset><legend>Coverage</legend><label class="checkbox-label"><input id="inNetwork" type="checkbox" checked><span>In-network providers only<small>Simulated network status</small></span></label></fieldset>
           <fieldset><legend>Specialty</legend><div class="select-wrap"><select id="specialty" aria-label="Specialty"><option value="">All specialties</option></select></div></fieldset>
           <fieldset><legend>Availability &amp; visit type</legend><label class="checkbox-label"><input id="accepting" type="checkbox"><span>Accepting new patients</span></label><label class="checkbox-label"><input id="virtual" type="checkbox"><span>Offers virtual visits</span></label></fieldset>
@@ -57,7 +57,7 @@
           <div class="filter-tip"><p>A good fit matters.<br><span>View profiles for languages and care options.</span></p></div>
         </aside>
         <section class="results-section" aria-label="Provider results">
-          <div class="results-toolbar"><div><h2 id="results-title">Providers for you</h2><p id="result-count" role="status"></p></div><label class="sort-label">Sort by<select id="sort"><option value="recommended">Recommended</option><option value="rating">Highest rated</option><option value="name">Name A-Z</option></select></label></div>
+          <div class="results-toolbar"><div><h2><span id="results-title">Providers for you</span><span id="result-number" class="result-number" aria-hidden="true"></span></h2><p id="result-count" role="status"></p></div><label class="sort-label">Sort by<select id="sort"><option value="recommended">Directory order</option><option value="rating">Highest rated</option><option value="name">Name A-Z</option></select></label></div>
           <div class="active-filters" id="applied-search" aria-label="Applied search"></div>
           <div class="provider-list" id="results"></div>
           <div id="empty" class="empty-state" hidden><h3>No matching providers</h3><p id="empty-message">Try a different search or broaden your filters.</p><button id="empty-action" class="primary-button">Reset search</button></div>
@@ -120,6 +120,7 @@ for (const [id, values] of [
 ]) {
   for (const value of [...new Set(values)].sort()) byId(id).add(new Option(value, value));
 }
+for (const value of locationSuggestions(providers)) byId('location-suggestions').append(new Option(value, value));
 
 function reset() {
   filters = { ...defaultFilters, inNetwork: view === 'directory' };
@@ -190,8 +191,44 @@ function render() {
   let matches = searchProviders(providers, filters).filter((provider) => view !== 'saved' || saved.includes(provider.id));
   if (byId('sort').value === 'name') matches.sort((a, b) => a.name.localeCompare(b.name));
   if (byId('sort').value === 'rating') matches.sort((a, b) => b.rating - a.rating || b.reviews - a.reviews);
+  const filterCount = Number(filters.inNetwork) + Number(filters.accepting) + Number(filters.virtual)
+    + Number(Boolean(filters.specialty)) + Number(Boolean(filters.language));
+  byId('filter-count').textContent = `${filterCount} active ${filterCount === 1 ? 'filter' : 'filters'}`;
+  byId('result-number').textContent = matches.length;
   byId('result-count').textContent = `${matches.length} ${matches.length === 1 ? 'provider matches' : 'providers match'} your preferences`;
-  byId('applied-search').textContent = [filters.query && `Search: ${filters.query}`, filters.location && `Location: ${filters.location}`].filter(Boolean).join(' | ');
+  const applied = byId('applied-search');
+  applied.replaceChildren();
+  for (const [key, label] of [
+    ['query', `Search: ${filters.query}`],
+    ['location', `Location: ${filters.location}`],
+    ['specialty', `Specialty: ${filters.specialty}`],
+    ['language', `Language: ${filters.language}`],
+    ['inNetwork', 'In-network providers only'],
+    ['accepting', 'Accepting new patients'],
+    ['virtual', 'Offers virtual visits'],
+  ]) {
+    if (!filters[key]) continue;
+    const button = make('button', '', label);
+    button.type = 'button';
+    button.setAttribute('aria-label', `Remove ${label} filter`);
+    const close = make('span', '', '\u00d7');
+    close.setAttribute('aria-hidden', 'true');
+    button.append(close);
+    button.addEventListener('click', () => {
+      const control = byId(key);
+      if (control.type === 'checkbox') {
+        filters[key] = false;
+        control.checked = false;
+      } else {
+        filters[key] = '';
+        control.value = '';
+      }
+      render();
+      control.focus();
+    });
+    applied.append(button);
+  }
+  applied.hidden = !applied.childElementCount;
   byId('results').replaceChildren();
   for (const provider of matches) {
     const card = make('article', 'provider-card');
