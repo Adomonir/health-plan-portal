@@ -29,6 +29,16 @@ Open the localhost URL printed by Vite. Run `npm test` for directory-search test
 
 The app loads optional Google Fonts; system sans-serif fallbacks work without internet. No health data is sent to an AI service.
 
+## Accessibility checks
+
+Targeted Chromium checks on both the React app and the generated offline file included:
+
+- Keyboard: opened profiles with Enter, moved focus to the save action, dismissed with Escape, and checked focus returned to the profile control.
+- Screen-reader support: inspected accessible names, result status and dialog save/status and simulated storage-error alerts in the accessibility tree. Actual screen-reader speech and interruption behavior were not tested; further testing with assistive technology is needed.
+- Mobile: at 320 and 375 CSS pixels wide, visible controls measured at least 24 by 24 pixels and the page did not overflow horizontally.
+- Contrast: computed foreground/background checks on visible text in sampled directory and dialog states found no text below 4.5:1; the shared focus color contrasts with white at 9.82:1. This is not an exhaustive audit of every state or a compliance certification.
+- Offline: opened `portal-demo.html` as a local file, exercised a profile and a simulated storage failure, and observed no external network requests.
+
 ## Copilot development agents
 
 `.github/copilot-instructions.md` defines project-wide guidance. Select **Orchestrator** in a compatible GitHub Copilot agent picker to coordinate the **Portal Frontend**, **Provider Search**, and **Quality** subagents. The orchestrator can delegate bounded tasks and provides manual handoffs. These are development agents, not an in-app assistant, and availability depends on your Copilot host.

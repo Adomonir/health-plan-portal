@@ -14,8 +14,6 @@
     .offline-notice strong{color:#335d4d}
     .offline-nav.nav-item{display:flex}
     .offline-nav.active{box-shadow:inset 3px 0 #126b62}
-    .rating{color:#6b7049}.rating>span{color:#687565}
-    .location-line,.availability{color:#687565}
     .avatar-mark{display:none}
     @media(max-width:700px){.offline-nav .nav-symbol{display:block}.offline-nav{font-size:11px}}
   </style>
@@ -78,7 +76,8 @@
     <h3>A little about this provider</h3><p id="profile-about"></p>
     <div class="detail-grid"><div><h3>Office location</h3><p id="profile-address"></p></div><div><h3>Languages</h3><p id="profile-languages"></p><h3>Simulated care options</h3><p id="profile-options"></p></div></div>
     <div class="demo-notice"><p>Fictional provider, address, network status, ratings, and availability. Scheduling and calls are not available in this demo.</p></div>
-    <button id="profile-save" class="primary-button"></button><p id="profile-storage-error" role="alert" hidden></p>
+    <button id="profile-save" class="primary-button"></button><p id="profile-storage-error" class="error-banner" hidden></p>
+    <span class="sr-only" id="profile-announcement" role="status"></span>
   </div>
 </dialog>
 <span class="sr-only" id="announcement" role="status"></span>
@@ -101,6 +100,8 @@ function showStorageError(message) {
   for (const id of ['storage-error', 'profile-storage-error']) {
     byId(id).textContent = message;
     byId(id).hidden = !message;
+    if ((id === 'profile-storage-error') === Boolean(selected)) byId(id).setAttribute('role', 'alert');
+    else byId(id).removeAttribute('role');
   }
 }
 
@@ -156,13 +157,15 @@ function toggleSaved(provider) {
   } catch {
     showStorageError('Selections are saved only for this session. Browser storage is unavailable.');
   }
-  byId('announcement').textContent = `Dr. ${provider.name} ${wasSaved ? 'removed from' : 'added to'} saved providers.`;
+  byId(selected ? 'profile-announcement' : 'announcement').textContent = `Dr. ${provider.name} ${wasSaved ? 'removed from' : 'added to'} saved providers.`;
   render();
   if (selected) byId('profile-save').textContent = saveButtonLabel(selected);
 }
 
 function openProfile(provider, opener) {
   selected = provider;
+  byId('announcement').textContent = '';
+  byId('profile-announcement').textContent = '';
   profileOpener = opener;
   byId('profile-avatar').className = `avatar avatar-large ${provider.color}`;
   byId('profile-avatar').textContent = provider.initials;
@@ -190,7 +193,8 @@ function render() {
   let matches = searchProviders(providers, filters).filter((provider) => view !== 'saved' || saved.includes(provider.id));
   if (byId('sort').value === 'name') matches.sort((a, b) => a.name.localeCompare(b.name));
   if (byId('sort').value === 'rating') matches.sort((a, b) => b.rating - a.rating || b.reviews - a.reviews);
-  byId('result-count').textContent = `${matches.length} ${matches.length === 1 ? 'provider matches' : 'providers match'} your preferences`;
+  const summary = describeResults(matches.length, filters, byId('sort').value);
+  if (byId('result-count').textContent !== summary) byId('result-count').textContent = summary;
   byId('applied-search').textContent = [filters.query && `Search: ${filters.query}`, filters.location && `Location: ${filters.location}`].filter(Boolean).join(' | ');
   byId('results').replaceChildren();
   for (const provider of matches) {
@@ -214,6 +218,7 @@ function render() {
     meta.append(make('span', `badge ${provider.network === 'In network' ? '' : 'neutral'}`, `${provider.network} (demo)`), make('span', 'rating', `${provider.rating.toFixed(1)} / 5 · ${provider.reviews} demo reviews`));
     const bottom = make('div', 'card-bottom');
     const details = make('button', 'details-button', 'View profile');
+    details.setAttribute('aria-label', `View profile for Dr. ${provider.name}`);
     details.dataset.focusKey = `details-${provider.id}`;
     details.addEventListener('click', () => openProfile(provider, details));
     bottom.append(make('span', 'availability', `${provider.accepting ? 'Accepting' : 'Not accepting'} new patients${provider.virtual ? ' · Virtual visits' : ''} (simulated)`), details);
@@ -251,7 +256,11 @@ for (const button of document.querySelectorAll('[data-specialty]')) button.addEv
 });
 byId('sort').addEventListener('change', render);
 byId('reset').addEventListener('click', reset);
-byId('empty-action').addEventListener('click', () => view === 'saved' && saved.length === 0 ? changeView('directory') : reset());
+byId('empty-action').addEventListener('click', () => {
+  byId('query').focus();
+  if (view === 'saved' && saved.length === 0) changeView('directory');
+  else reset();
+});
 byId('primary-care').addEventListener('click', () => {
   changeView('directory');
   filters.specialty = 'Primary care';
@@ -262,16 +271,12 @@ byId('primary-care').addEventListener('click', () => {
   byId('specialty').focus();
 });
 byId('close-profile').addEventListener('click', () => byId('profile').close());
-byId('profile').addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') {
-    event.preventDefault();
-    byId('profile').close();
-  }
-});
 byId('profile').addEventListener('click', (event) => { if (event.target === byId('profile')) byId('profile').close(); });
 byId('profile').addEventListener('close', () => {
   const key = profileOpener?.dataset.focusKey;
   selected = null;
+  byId('profile-announcement').textContent = '';
+  showStorageError(storageError);
   const opener = [...document.querySelectorAll('[data-focus-key]')].find((node) => node.dataset.focusKey === key);
   (opener ?? byId('query')).focus();
 });

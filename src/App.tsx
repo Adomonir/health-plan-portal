@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import Icon from './Icon';
 import type { IconName } from './Icon';
-import { defaultFilters, providers, searchProviders } from './providers';
+import { defaultFilters, describeResults, providers, searchProviders } from './providers';
 import type { Filters, Provider } from './providers';
 
 const storageKey = 'evergreen-demo-saved-providers';
@@ -21,14 +21,19 @@ function readSaved(): { ids: string[]; error: string } {
   }
 }
 
-function ProviderModal({ provider, onClose, saved, onSave }: {
-  provider: Provider; onClose: () => void; saved: boolean; onSave: () => void;
+function ProviderModal({ provider, onClose, saved, onSave, announcement, error }: {
+  provider: Provider; onClose: () => void; saved: boolean; onSave: () => void; announcement: string; error: string;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const element = dialog.current;
+    const opener = document.activeElement;
     element?.showModal();
-    return () => { element?.close(); };
+    return () => {
+      element?.close();
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus();
+      else document.getElementById('provider-search')?.focus();
+    };
   }, []);
 
   return <dialog ref={dialog} className="provider-dialog" onCancel={onClose} onClick={(event) => {
@@ -49,6 +54,8 @@ function ProviderModal({ provider, onClose, saved, onSave }: {
       </div>
       <div className="demo-notice"><Icon name="help" /><p>This is a fictional provider. Addresses, ratings, availability, and network information are synthetic. Scheduling and calls are not available in this demo.</p></div>
       <button className={saved ? 'primary-button saved-action' : 'primary-button'} onClick={onSave}><Icon name={saved ? 'check' : 'heart'} size={18} />{saved ? 'Remove from saved providers' : 'Save this provider'}</button>
+      <p className="sr-only" role="status">{announcement}</p>
+      {error && <p className="error-banner" role="alert">{error}</p>}
     </div>
   </dialog>;
 }
@@ -63,7 +70,7 @@ function ProviderCard({ provider, saved, onSave, onDetails }: {
       <p className="practice">{provider.practice}</p>
       <p className="location-line"><Icon name="pin" size={15} />{provider.city}, WA {provider.zip}</p>
       <div className="provider-meta"><span className={provider.network === 'In network' ? 'badge' : 'badge neutral'}><Icon name="shield" size={13} />{provider.network}</span><span className="rating"><Icon name="star" size={14} />{provider.rating.toFixed(1)} <span>({provider.reviews} reviews)</span></span></div>
-      <div className="card-bottom"><div className="availability"><span className={provider.accepting ? 'status-dot' : 'status-dot unavailable'} />{provider.accepting ? 'Accepting new patients' : 'Not accepting new patients'}{provider.virtual && <span className="virtual-label"><Icon name="video" size={14} />Virtual visits</span>}</div><button className="details-button" onClick={onDetails}>View profile<Icon name="arrow" size={16} /></button></div>
+      <div className="card-bottom"><div className="availability"><span className={provider.accepting ? 'status-dot' : 'status-dot unavailable'} />{provider.accepting ? 'Accepting new patients' : 'Not accepting new patients'}{provider.virtual && <span className="virtual-label"><Icon name="video" size={14} />Virtual visits</span>}</div><button className="details-button" onClick={onDetails} aria-label={`View profile for Dr. ${provider.name}`}>View profile<Icon name="arrow" size={16} /></button></div>
     </div>
   </article>;
 }
@@ -109,6 +116,7 @@ export default function App() {
 
   function toggleSaved(provider: Provider) {
     const wasSaved = savedState.ids.includes(provider.id);
+    if (wasSaved && view === 'saved' && !selected) document.getElementById('provider-search')?.focus();
     const ids = wasSaved ? savedState.ids.filter((id) => id !== provider.id) : [...savedState.ids, provider.id];
     let error = '';
     try {
@@ -139,7 +147,7 @@ export default function App() {
     <aside className="sidebar">
       <a href="#main" className="brand" onClick={() => changeView('directory')} aria-label="Evergreen Health home"><span className="brand-symbol"><Icon name="leaf" size={27} /></span><span>evergreen<span className="brand-sub">HEALTH PLAN</span></span></a>
       <div className="workspace-label">YOUR MEMBER PORTAL</div>
-      <nav aria-label="Main navigation">{navItems.map((item) => <button key={item.label} className={`nav-item ${item.target === view ? 'active' : ''}`} aria-current={item.target === view ? 'page' : undefined} onClick={() => item.target ? changeView(item.target) : setInfo(`${item.label} is not part of this provider-directory demo. Use Find care or Saved providers to explore.`)}><Icon name={item.icon} size={20} /><span>{item.label}</span>{item.target === 'saved' && savedState.ids.length > 0 && <span className="nav-count">{savedState.ids.length}</span>}{item.target === view && <span className="active-dot" />}</button>)}</nav>
+      <nav aria-label="Main navigation">{navItems.map((item) => <button key={item.label} className={`nav-item ${item.target === view ? 'active' : ''}`} aria-label={item.label} aria-current={item.target === view ? 'page' : undefined} onClick={() => item.target ? changeView(item.target) : setInfo(`${item.label} is not part of this provider-directory demo. Use Find care or Saved providers to explore.`)}><Icon name={item.icon} size={20} /><span>{item.label}</span>{item.target === 'saved' && savedState.ids.length > 0 && <span className="nav-count">{savedState.ids.length}</span>}{item.target === view && <span className="active-dot" />}</button>)}</nav>
       <div className="sidebar-bottom"><div className="support-card"><span className="support-icon"><Icon name="message" size={22} /></span><h3>A little help goes a long way.</h3><p>We can help you find your next step.</p><button onClick={() => setInfo('Demo support: search by provider, specialty, city, or ZIP code. Open a profile to see care options, and use the heart to save a provider on this browser. No live support or medical advice is provided.')}>Get support<Icon name="arrow" size={16} /></button></div><div className="secure-label"><Icon name="shield" size={15} />Local demo · Synthetic data</div></div>
     </aside>
 
@@ -149,22 +157,22 @@ export default function App() {
         <div className="page-title-row"><div><p className="eyebrow">YOUR HEALTH. YOUR PEOPLE.</p><h1>{view === 'directory' ? 'Good care starts with the right provider.' : 'Your care, a little closer.'}</h1><p className="page-subtitle">{view === 'directory' ? 'Find someone who fits your needs, your life, and your health plan.' : 'Keep your favorite providers in one place. Saved on this browser, just for you.'}</p></div><div className="plan-chip"><span className="plan-icon"><Icon name="shield" size={21} /></span><div>Your demo plan<strong>Evergreen Choice PPO</strong></div><span className="plan-status">Active demo</span></div></div>
 
         {info && <div className="info-banner" role="status"><Icon name="help" /><span>{info}</span><button className="icon-button" aria-label="Dismiss message" onClick={() => setInfo('')}><Icon name="close" size={16} /></button></div>}
-        {savedState.error && <div className="error-banner" role="alert">{savedState.error}</div>}
+        {savedState.error && <div className="error-banner" role={selected ? undefined : 'alert'}>{savedState.error}</div>}
         <section className="search-panel" aria-label="Search provider directory"><div className="search-panel-heading"><span className="small-icon"><Icon name="search" size={18} /></span><h2>{view === 'directory' ? 'Find your next care connection' : 'Search your saved providers'}</h2><span className="directory-label">PROVIDER DIRECTORY</span></div><form className="search-form" onSubmit={search}><div className="search-field"><label htmlFor="provider-search">Provider, specialty, or practice</label><div className="input-wrap"><Icon name="search" size={20} /><input id="provider-search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="e.g. primary care, Alex Morgan" /></div></div><div className="search-field location-field"><label htmlFor="location-search">City or ZIP code</label><div className="input-wrap"><Icon name="pin" size={20} /><input id="location-search" value={location} onChange={(event) => setLocation(event.target.value)} placeholder="e.g. Seattle or 98101" /></div></div><button className="primary-button search-submit" type="submit"><Icon name="search" size={19} />Search providers</button></form><div className="popular-searches"><span>Popular searches</span>{['Primary care', 'Mental health', 'Pediatrics'].map((specialty) => <button key={specialty} onClick={() => { setQuery(''); setLocation(''); setFilters({ ...defaultFilters, inNetwork: view === 'directory', specialty }); }}>{specialty}<Icon name="arrow" size={12} /></button>)}</div></section>
 
         <div className="directory-layout"><aside className="filters" aria-label="Filter providers"><div className="filter-heading"><h2><Icon name="sliders" size={18} />Filters<span>{filterCount}</span></h2><button className="text-button" onClick={reset}>Reset</button></div><fieldset><legend>Coverage</legend><label className="checkbox-label"><input type="checkbox" checked={filters.inNetwork} onChange={(event) => updateFilter('inNetwork', event.target.checked)} /><span>In-network providers only<small>Make the most of your plan</small></span></label></fieldset><fieldset><legend>Specialty</legend><div className="select-wrap"><select aria-label="Specialty" value={filters.specialty} onChange={(event) => updateFilter('specialty', event.target.value)}><option value="">All specialties</option>{specialties.map((specialty) => <option key={specialty}>{specialty}</option>)}</select><Icon name="down" size={14} /></div></fieldset><fieldset><legend>Availability & visit type</legend><label className="checkbox-label"><input type="checkbox" checked={filters.accepting} onChange={(event) => updateFilter('accepting', event.target.checked)} /><span>Accepting new patients</span></label><label className="checkbox-label"><input type="checkbox" checked={filters.virtual} onChange={(event) => updateFilter('virtual', event.target.checked)} /><span>Offers virtual visits<Icon name="video" size={15} /></span></label></fieldset><fieldset><legend>Language</legend><div className="select-wrap"><select aria-label="Language" value={filters.language} onChange={(event) => updateFilter('language', event.target.value)}><option value="">Any language</option>{languages.map((language) => <option key={language}>{language}</option>)}</select><Icon name="down" size={14} /></div></fieldset><div className="filter-tip"><Icon name="help" size={18} /><p>A good fit matters.<br /><span>Check a provider's profile for languages and care options.</span></p></div></aside>
 
-          <section className="results-section" aria-label="Provider results"><div className="results-toolbar"><div><h2>{view === 'saved' ? 'Saved providers' : 'Providers for you'}<span className="result-number">{results.length}</span></h2><p role="status">{results.length} {results.length === 1 ? 'provider matches' : 'providers match'} {filters.query || filters.location ? 'your search' : 'your preferences'}{filters.location && ` in ${filters.location}`}</p></div><label className="sort-label">Sort by<select value={sort} onChange={(event) => setSort(event.target.value)}><option value="recommended">Recommended</option><option value="rating">Highest rated</option><option value="name">Name A-Z</option></select></label></div>
-            {(filters.query || filters.location || filters.specialty || filters.language || filters.accepting || filters.virtual) && <div className="active-filters">{filters.query && <button onClick={() => { setQuery(''); updateFilter('query', ''); }}>Search: {filters.query}<Icon name="close" size={12} /></button>}{filters.location && <button onClick={() => { setLocation(''); updateFilter('location', ''); }}>{filters.location}<Icon name="close" size={12} /></button>}{filters.specialty && <button onClick={() => updateFilter('specialty', '')}>{filters.specialty}<Icon name="close" size={12} /></button>}{filters.language && <button onClick={() => updateFilter('language', '')}>{filters.language}<Icon name="close" size={12} /></button>}{filters.accepting && <button onClick={() => updateFilter('accepting', false)}>Accepting patients<Icon name="close" size={12} /></button>}{filters.virtual && <button onClick={() => updateFilter('virtual', false)}>Virtual visits<Icon name="close" size={12} /></button>}</div>}
-            <div className="provider-list">{results.map((provider) => <ProviderCard key={provider.id} provider={provider} saved={savedState.ids.includes(provider.id)} onSave={() => toggleSaved(provider)} onDetails={() => setSelected(provider)} />)}</div>
-            {results.length === 0 && <div className="empty-state"><span className="empty-icon"><Icon name={view === 'saved' && savedState.ids.length === 0 ? 'heart' : 'search'} size={30} /></span><h3>{view === 'saved' && savedState.ids.length === 0 ? 'Your care connections start here' : 'No providers found just yet'}</h3><p>{view === 'saved' && savedState.ids.length === 0 ? 'Tap the heart on a provider to save them for later.' : 'Try a different city, name, or specialty, or broaden your filters.'}</p><button className="primary-button" onClick={() => { if (view === 'saved' && savedState.ids.length === 0) changeView('directory'); else reset(); }}>{view === 'saved' && savedState.ids.length === 0 ? 'Explore providers' : 'Reset search'}</button></div>}
+          <section className="results-section" aria-label="Provider results"><div className="results-toolbar"><div><h2>{view === 'saved' ? 'Saved providers' : 'Providers for you'}<span className="result-number">{results.length}</span></h2><p role="status">{describeResults(results.length, filters, sort)}</p></div><label className="sort-label">Sort by<select value={sort} onChange={(event) => setSort(event.target.value)}><option value="recommended">Recommended</option><option value="rating">Highest rated</option><option value="name">Name A-Z</option></select></label></div>
+            {(filters.query || filters.location || filters.specialty || filters.language || filters.accepting || filters.virtual) && <div className="active-filters" onClick={(event) => { if ((event.target as HTMLElement).closest('button')) document.getElementById('provider-search')?.focus(); }}>{filters.query && <button aria-label={`Remove search: ${filters.query}`} onClick={() => { setQuery(''); updateFilter('query', ''); }}>Search: {filters.query}<Icon name="close" size={12} /></button>}{filters.location && <button aria-label={`Remove location: ${filters.location}`} onClick={() => { setLocation(''); updateFilter('location', ''); }}>{filters.location}<Icon name="close" size={12} /></button>}{filters.specialty && <button aria-label={`Remove specialty: ${filters.specialty}`} onClick={() => updateFilter('specialty', '')}>{filters.specialty}<Icon name="close" size={12} /></button>}{filters.language && <button aria-label={`Remove language: ${filters.language}`} onClick={() => updateFilter('language', '')}>{filters.language}<Icon name="close" size={12} /></button>}{filters.accepting && <button aria-label="Remove accepting patients filter" onClick={() => updateFilter('accepting', false)}>Accepting patients<Icon name="close" size={12} /></button>}{filters.virtual && <button aria-label="Remove virtual visits filter" onClick={() => updateFilter('virtual', false)}>Virtual visits<Icon name="close" size={12} /></button>}</div>}
+            <div className="provider-list">{results.map((provider) => <ProviderCard key={provider.id} provider={provider} saved={savedState.ids.includes(provider.id)} onSave={() => toggleSaved(provider)} onDetails={() => { setAnnouncement(''); setSelected(provider); }} />)}</div>
+            {results.length === 0 && <div className="empty-state"><span className="empty-icon"><Icon name={view === 'saved' && savedState.ids.length === 0 ? 'heart' : 'search'} size={30} /></span><h3>{view === 'saved' && savedState.ids.length === 0 ? 'Your care connections start here' : 'No providers found just yet'}</h3><p>{view === 'saved' && savedState.ids.length === 0 ? 'Tap the heart on a provider to save them for later.' : 'Try a different city, name, or specialty, or broaden your filters.'}</p><button className="primary-button" onClick={() => { document.getElementById('provider-search')?.focus(); if (view === 'saved' && savedState.ids.length === 0) changeView('directory'); else reset(); }}>{view === 'saved' && savedState.ids.length === 0 ? 'Explore providers' : 'Reset search'}</button></div>}
             <div className="results-footnote"><Icon name="shield" size={16} /><p>All providers and reviews are fictional. Network status and availability are for demonstration only. This demo does not confirm benefits or provide medical advice.</p></div>
           </section></div>
         <section className="care-banner"><div className="care-banner-icon"><Icon name="users" size={28} /></div><div><h2>A healthier you starts with a conversation.</h2><p>Your primary care provider is your partner in everyday well-being.</p></div><button onClick={() => { changeView('directory'); setFilters({ ...defaultFilters, specialty: 'Primary care', accepting: true }); }}>Find primary care<Icon name="arrow" size={17} /></button></section>
         <footer><span>&copy; {new Date().getFullYear()} Evergreen Health. Fictional demonstration brand.</span><span>No real member or medical data. <span className="footer-dot">·</span> Built around you.</span></footer>
       </main>
     </div>
-    <span className="sr-only" role="status">{announcement}</span>
-    {selected && <ProviderModal provider={selected} onClose={() => setSelected(null)} saved={savedState.ids.includes(selected.id)} onSave={() => toggleSaved(selected)} />}
+    {!selected && <span className="sr-only" role="status">{announcement}</span>}
+    {selected && <ProviderModal provider={selected} onClose={() => { setSelected(null); setAnnouncement(''); }} saved={savedState.ids.includes(selected.id)} onSave={() => toggleSaved(selected)} announcement={announcement} error={savedState.error} />}
   </div>;
 }
