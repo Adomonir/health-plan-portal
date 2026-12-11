@@ -100,7 +100,7 @@ export const defaultFilters: Filters = {
   inNetwork: true, accepting: false, virtual: false,
 };
 
-export function describeResults(count: number, filters: Filters): string {
+export function describeResults(count: number, filters: Filters, sort: string): string {
   const criteria = [
     filters.query && `search: ${filters.query}`,
     filters.location && `location: ${filters.location}`,
@@ -110,7 +110,8 @@ export function describeResults(count: number, filters: Filters): string {
     filters.accepting && 'accepting new patients',
     filters.virtual && 'virtual visits',
   ].filter(Boolean);
-  return `${count} ${count === 1 ? 'provider matches' : 'providers match'} your preferences${criteria.length ? `. ${criteria.join(', ')}` : ''}.`;
+  const order = sort === 'name' ? 'name A to Z' : sort === 'rating' ? 'highest rated' : 'directory order';
+  return `${count} ${count === 1 ? 'provider matches' : 'providers match'} your preferences${criteria.length ? `. ${criteria.join(', ')}` : ''}. Sorted by ${order}.`;
 }
 
 const normalize = (value: string) => value.trim().toLocaleLowerCase('en-US');

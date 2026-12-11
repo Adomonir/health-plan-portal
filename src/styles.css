@@ -13,14 +13,14 @@
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline-color:#174c3d;outline-offset:2px}
 .brand-sub,.workspace-label,.nav-item,.support-card p,.secure-label,.breadcrumb,.demo-pill,.member-label span,.eyebrow,.page-subtitle,.plan-chip,.plan-status,.directory-label,.search-field label,.popular-searches>span,.popular-searches button,.filter-heading h2>span,.text-button,.filters legend,.checkbox-label,.checkbox-label small,.select-wrap select,.filter-tip,.filter-tip p span,.results-toolbar p,.result-number,.sort-label,.sort-label select,.specialty,.practice,.location-line,.badge,.badge.neutral,.rating,.rating>span,.availability,.virtual-label,.details-button,.results-footnote,.active-filters button,.care-banner h2,.care-banner p,.care-banner button,footer,.empty-state p,.specialty>span,.provider-dialog p:not(.eyebrow):not(.specialty),.offline-notice strong{color:#405648}
 .nav-item.active{color:#126b62}
-.sage,.lavender,.peach,.blue,.rose{color:#405648}
+.sage,.lavender,.peach,.blue,.rose,.member-avatar{color:#405648}
 .input-wrap input::placeholder{color:#596d5f;opacity:1}
 .input-wrap input,.select-wrap select,.save-button{border-color:#718579}
 .save-button{color:#405648}
 .input-wrap svg,.location-line svg,.checkbox-label>span>svg,.select-wrap svg{color:#526a5b}
 .primary-button{color:#fff}
 .checkbox-label{min-height:24px;align-items:center}
-.checkbox-label input{width:18px;height:18px;margin:0}
+.checkbox-label input{width:24px;height:24px;margin:0}
 .popular-searches button,.active-filters button,.text-button,.name-button,.details-button,.sort-label select,.icon-button{min-height:24px;min-width:24px}
 .text-button{padding:4px}
 .sort-label select{padding-block:7px}

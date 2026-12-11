@@ -10,14 +10,15 @@ describe('provider directory search', () => {
 
   describe('result announcements', () => {
     it('describes empty and singular results and the applied criteria', () => {
-      strictEqual(describeResults(0, { ...defaultFilters, query: 'nobody', virtual: true }), '0 providers match your preferences. search: nobody, in-network only, virtual visits.');
-      strictEqual(describeResults(1, { ...defaultFilters, inNetwork: false }), '1 provider matches your preferences.');
+      strictEqual(describeResults(0, { ...defaultFilters, query: 'nobody', virtual: true }, 'recommended'), '0 providers match your preferences. search: nobody, in-network only, virtual visits. Sorted by directory order.');
+      strictEqual(describeResults(1, { ...defaultFilters, inNetwork: false }, 'name'), '1 provider matches your preferences. Sorted by name A to Z.');
     });
 
     it('changes when filters change even if the result count does not', () => {
-      const seattle = describeResults(1, { ...defaultFilters, location: 'Seattle' });
-      const bellevue = describeResults(1, { ...defaultFilters, location: 'Bellevue' });
+      const seattle = describeResults(1, { ...defaultFilters, location: 'Seattle' }, 'recommended');
+      const bellevue = describeResults(1, { ...defaultFilters, location: 'Bellevue' }, 'recommended');
       strictEqual(seattle === bellevue, false);
+      strictEqual(describeResults(1, defaultFilters, 'rating').endsWith('Sorted by highest rated.'), true);
     });
   });
 

@@ -193,7 +193,7 @@ function render() {
   let matches = searchProviders(providers, filters).filter((provider) => view !== 'saved' || saved.includes(provider.id));
   if (byId('sort').value === 'name') matches.sort((a, b) => a.name.localeCompare(b.name));
   if (byId('sort').value === 'rating') matches.sort((a, b) => b.rating - a.rating || b.reviews - a.reviews);
-  const summary = describeResults(matches.length, filters);
+  const summary = describeResults(matches.length, filters, byId('sort').value);
   if (byId('result-count').textContent !== summary) byId('result-count').textContent = summary;
   byId('applied-search').textContent = [filters.query && `Search: ${filters.query}`, filters.location && `Location: ${filters.location}`].filter(Boolean).join(' | ');
   byId('results').replaceChildren();
