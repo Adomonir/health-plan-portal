@@ -100,6 +100,19 @@ export const defaultFilters: Filters = {
   inNetwork: true, accepting: false, virtual: false,
 };
 
+export function describeResults(count: number, filters: Filters): string {
+  const criteria = [
+    filters.query && `search: ${filters.query}`,
+    filters.location && `location: ${filters.location}`,
+    filters.inNetwork && 'in-network only',
+    filters.specialty && `specialty: ${filters.specialty}`,
+    filters.language && `language: ${filters.language}`,
+    filters.accepting && 'accepting new patients',
+    filters.virtual && 'virtual visits',
+  ].filter(Boolean);
+  return `${count} ${count === 1 ? 'provider matches' : 'providers match'} your preferences${criteria.length ? `. ${criteria.join(', ')}` : ''}.`;
+}
+
 const normalize = (value: string) => value.trim().toLocaleLowerCase('en-US');
 
 export function searchProviders(directory: Provider[], filters: Filters): Provider[] {

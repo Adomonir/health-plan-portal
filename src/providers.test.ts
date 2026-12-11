@@ -1,11 +1,24 @@
 import { describe, it } from 'node:test';
 import { deepStrictEqual, strictEqual } from 'node:assert';
-import { defaultFilters, providers, searchProviders } from './providers.ts';
+import { defaultFilters, describeResults, providers, searchProviders } from './providers.ts';
 
 describe('provider directory search', () => {
   it('defaults to in-network providers and can include out-of-network care', () => {
     strictEqual(searchProviders(providers, defaultFilters).length, 7);
     strictEqual(searchProviders(providers, { ...defaultFilters, inNetwork: false }).length, 8);
+  });
+
+  describe('result announcements', () => {
+    it('describes empty and singular results and the applied criteria', () => {
+      strictEqual(describeResults(0, { ...defaultFilters, query: 'nobody', virtual: true }), '0 providers match your preferences. search: nobody, in-network only, virtual visits.');
+      strictEqual(describeResults(1, { ...defaultFilters, inNetwork: false }), '1 provider matches your preferences.');
+    });
+
+    it('changes when filters change even if the result count does not', () => {
+      const seattle = describeResults(1, { ...defaultFilters, location: 'Seattle' });
+      const bellevue = describeResults(1, { ...defaultFilters, location: 'Bellevue' });
+      strictEqual(seattle === bellevue, false);
+    });
   });
 
   it('matches case-insensitive name, specialty, practice, and language tokens', () => {
